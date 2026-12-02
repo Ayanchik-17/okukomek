@@ -33,7 +33,8 @@ app.post("/api/material", upload.single("file"), async (req, res) => {
     const f = req.file;
     if (!f) return res.status(400).json({ error: "Файл не получен" });
     const isPdf = f.mimetype === "application/pdf" || f.originalname.toLowerCase().endsWith(".pdf");
-    const text = isPdf ? (await pdf(f.buffer)).text : f.buffer.toString("utf8");
+    const raw = isPdf ? (await pdf(f.buffer)).text : f.buffer.toString("utf8");
+    const text = raw.normalize("NFKC");
     if (text.trim().length < 200) return res.status(400).json({ error: "В файле почти нет текста (сканы не читаются)" });
     const id = crypto.randomUUID();
     materials.set(id, text.slice(0, 60000));
@@ -41,6 +42,42 @@ app.post("/api/material", upload.single("file"), async (req, res) => {
   } catch (e) {
     console.error(e);
     res.status(500).json({ error: "Не удалось прочитать файл" });
+  }
+});
+
+async function askText(prompt) {
+  const r = await ai.models.generateContent({ model: MODEL, contents: prompt });
+  return r.text;
+}
+
+// чат: свободные вопросы по загруженному материалу
+app.post("/api/chat", async (req, res) => {
+  try {
+    const { materialId, message, history = [] } = req.body;
+    const text = materials.get(materialId);
+    if (!text) return res.status(404).json({ error: "Материал не найден. Загрузите файл заново." });
+    if (!message || typeof message !== "string") return res.status(400).json({ error: "Пустой вопрос" });
+    const past = history
+      .slice(-10)
+      .map((m) => (m.role === "user" ? "Студент" : "Помощник") + ": " + String(m.content).slice(0, 2000))
+      .join("\n");
+    const reply = await askText(`Ты помощник, который объясняет студенту материал.
+Отвечай на языке вопроса студента (казахский или русский), просто и по шагам, не длиннее примерно 200 слов.
+Опирайся прежде всего на материал ниже и, если можешь, укажи раздел или страницу.
+Если ответа в материале нет, прямо скажи об этом, а потом кратко объясни общими знаниями и отметь, что это не из материала.
+Формулы пиши обычными символами (x^2, y', C1), без специальных математических Unicode-символов и без markdown-заголовков.
+
+МАТЕРИАЛ:
+${text}
+
+ПРЕДЫДУЩИЙ ДИАЛОГ:
+${past || "(пока пусто)"}
+
+ВОПРОС СТУДЕНТА: ${message.slice(0, 2000)}`);
+    res.json({ reply: reply.trim() });
+  } catch (e) {
+    console.error(e);
+    res.status(500).json({ error: "Не удалось получить ответ" });
   }
 });
 
@@ -56,7 +93,7 @@ app.post("/api/quiz", async (req, res) => {
     const data = await askJson(`Ты составляешь тест строго по материалу ниже, на языке материала. ${focus}
 Верни ТОЛЬКО JSON такого вида:
 {"questions":[{"topic":"тема","question":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"почему это верно","source":"раздел или страница материала"}]}
-Сделай 8 вопросов, у каждого ровно 4 варианта. Не используй знания вне материала.
+Сделай 8 вопросов, у каждого ровно 4 варианта. Не используй знания вне материала. Формулы пиши обычными символами (x^2, y', C1), без специальных математических Unicode-символов.
 МАТЕРИАЛ:
 ${text}`);
     res.json(data);
