@@ -3,7 +3,7 @@ import express from "express";
 import multer from "multer";
 import pdf from "pdf-parse/lib/pdf-parse.js";
 import rateLimit from "express-rate-limit";
-import { GoogleGenAI } from "@google/genai";
+import Anthropic from "@anthropic-ai/sdk";
 import crypto from "crypto";
 
 const app = express();
@@ -13,18 +13,23 @@ app.use(express.static("public"));
 app.use("/api", rateLimit({ windowMs: 60_000, max: 15 }));
 
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 10 * 1024 * 1024 } });
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash"; // актуальное имя смотрите в Google AI Studio
+const client = new Anthropic(); // сам берёт ключ из ANTHROPIC_API_KEY
+const MODEL = process.env.CLAUDE_MODEL || "claude-haiku-5-5"; // для более сильных ответов: claude-sonnet-5-5
 
 const materials = new Map(); // для начала в памяти; позже заменить на базу данных
 
-async function askJson(prompt) {
-  const r = await ai.models.generateContent({
+async function askText(prompt, maxTokens = 2000) {
+  const msg = await client.messages.create({
     model: MODEL,
-    contents: prompt,
-    config: { responseMimeType: "application/json" },
+    max_tokens: maxTokens,
+    messages: [{ role: "user", content: prompt }],
   });
-  return JSON.parse(r.text);
+  return msg.content.filter((b) => b.type === "text").map((b) => b.text).join("");
+}
+
+async function askJson(prompt) {
+  const text = (await askText(prompt, 4000)).replace(/```json|```/g, "").trim();
+  return JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
 }
 
 // 1) загрузка материала (PDF или текстовый файл)
@@ -44,11 +49,6 @@ app.post("/api/material", upload.single("file"), async (req, res) => {
     res.status(500).json({ error: "Не удалось прочитать файл" });
   }
 });
-
-async function askText(prompt) {
-  const r = await ai.models.generateContent({ model: MODEL, contents: prompt });
-  return r.text;
-}
 
 // чат: свободные вопросы по загруженному материалу
 app.post("/api/chat", async (req, res) => {
