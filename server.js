@@ -53,7 +53,8 @@ app.post("/api/material", upload.single("file"), async (req, res) => {
 // чат: свободные вопросы по загруженному материалу
 app.post("/api/chat", async (req, res) => {
   try {
-    const { materialId, message, history = [] } = req.body;
+    const { materialId, message } = req.body;
+    const history = Array.isArray(req.body.history) ? req.body.history : [];
     const text = materials.get(materialId);
     if (!text) return res.status(404).json({ error: "Материал не найден. Загрузите файл заново." });
     if (!message || typeof message !== "string") return res.status(400).json({ error: "Пустой вопрос" });
