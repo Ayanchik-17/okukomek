@@ -236,7 +236,7 @@ footer a:hover{color:var(--gold)}
 </footer>
 
 <script>
-var materialId=null,questions=[],weak=[],history=[];
+var materialId=null,questions=[],weak=[],chatHistory=[];
 var $=function(id){return document.getElementById(id)};
 function post(url,body){return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Қате');return j})})}
 function el(tag,text,cls){var e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
@@ -252,7 +252,7 @@ $('up').onclick=async function(){
     var fd=new FormData();fd.append('file',f);
     var r=await fetch('/api/material',{method:'POST',body:fd}),j=await r.json();
     if(!r.ok)throw new Error(j.error||'Қате');
-    materialId=j.materialId;history=[];
+    materialId=j.materialId;chatHistory=[];
     $('m1').textContent='Материал жүктелді: '+f.name;
     $('text').disabled=false;$('say').disabled=false;$('mk').disabled=false;
     addBubble('Материал жүктелді. Не түсіндіріп берейін? Немесе «Тест жасау» батырмасын басыңыз.','ai');
@@ -266,9 +266,9 @@ async function ask(){
   $('text').value='';$('say').disabled=true;$('text').disabled=true;
   addBubble(t,'me');var w=addBubble('Ойланып жатыр…','ai wait');
   try{
-    var res=await post('/api/chat',{materialId:materialId,message:t,history:history});
+    var res=await post('/api/chat',{materialId:materialId,message:t,history:chatHistory});
     w.className='bubble ai';w.textContent=res.reply;
-    history.push({role:'user',content:t},{role:'assistant',content:res.reply});
+    chatHistory.push({role:'user',content:t},{role:'assistant',content:res.reply});
   }catch(e){w.className='bubble ai';w.textContent='Қате: '+e.message}
   $('log').scrollTop=$('log').scrollHeight;
   $('say').disabled=false;$('text').disabled=false;$('text').focus();
