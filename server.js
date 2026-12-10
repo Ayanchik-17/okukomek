@@ -62,7 +62,7 @@ app.post("/api/material", upload.single("file"), async (req, res) => {
     if (!f) return res.status(400).json({ error: "Файл не получен" });
     const isPdf = f.mimetype === "application/pdf" || f.originalname.toLowerCase().endsWith(".pdf");
     const raw = isPdf ? (await pdf(f.buffer)).text : f.buffer.toString("utf8");
-    const text = raw.normalize("NFKC").trim();
+    const text = raw.replace(/\u0000/g, "").normalize("NFKC").trim();
     if (text.length < 200) return res.status(400).json({ error: "В файле почти нет текста (сканы не читаются)" });
 
     const subject = String(req.body.subject || "Жалпы").trim().slice(0, 100) || "Жалпы";
@@ -78,7 +78,7 @@ app.post("/api/material", upload.single("file"), async (req, res) => {
     res.json({ materialId: "db:" + rows[0].id, subject, title });
   } catch (e) {
     console.error(e);
-    res.status(500).json({ error: "Не удалось прочитать файл" });
+    res.status(500).json({ error: "Не удалось прочитать файл: " + e.message });
   }
 });
 
