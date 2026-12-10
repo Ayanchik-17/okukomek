@@ -192,7 +192,12 @@ footer a:hover{color:var(--gold)}
     <div class="card" id="s1">
       <h3>Материал жүктеу</h3>
       <input type="file" id="file" accept=".pdf,.txt,.md" aria-label="Материал файлы">
+      <input id="subjectInput" placeholder="Пән (мысалы: Математика)" />
       <button class="btn main" id="up">Жүктеу</button>
+      <p>немесе сақталған материалды таңдаңыз:</p>
+<select id="libSelect"></select>
+<button id="libUse">Таңдау</button>
+<p id="libStatus"></p>
       <div class="msg" id="m1" role="status"></div>
     </div>
 
