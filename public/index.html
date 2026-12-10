@@ -82,6 +82,10 @@ h2{font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(1.5rem,4vw
 .card{background:rgba(43,58,107,.35);border:1px solid rgba(125,211,252,.25);border-radius:20px;padding:26px;margin-bottom:22px}
 .card h3{font-family:'Unbounded',sans-serif;font-size:1.05rem;margin-bottom:14px}
 .card input[type=file]{display:block;margin-bottom:16px;color:var(--muted);max-width:100%}
+  #subjectInput,#libSelect{display:block;width:100%;max-width:420px;margin:0 0 14px;padding:12px 14px;border-radius:12px;border:1px solid rgba(234,242,255,.3);background:rgba(14,21,48,.7);color:var(--cream);font:inherit}
+#libUse{padding:12px 24px;border-radius:99px;border:0;background:linear-gradient(100deg,var(--violet),var(--rose));color:#fff;font:inherit;font-weight:700;cursor:pointer}
+#libStatus{margin-top:10px;color:var(--gold);min-height:1.4em}
+.card p{margin:18px 0 10px;color:var(--muted)}
 .msg{margin-top:12px;color:var(--gold);min-height:1.4em}
 
 .chat{display:flex;flex-direction:column;height:min(70vh,560px)}
@@ -254,11 +258,15 @@ $('up').onclick=async function(){
   var f=$('file').files[0];if(!f){$('m1').textContent='Алдымен файл таңдаңыз.';return}
   this.disabled=true;$('m1').textContent='Материал оқылуда…';
   try{
-    var fd=new FormData();fd.append('file',f);
+    var fd=new FormData();
+    fd.append('subject',$('subjectInput').value.trim());
+    fd.append('file',f);
     var r=await fetch('/api/material',{method:'POST',body:fd}),j=await r.json();
     if(!r.ok)throw new Error(j.error||'Қате');
     materialId=j.materialId;chatHistory=[];
-    $('m1').textContent='Материал жүктелді: '+f.name;
+    await loadLibrary();
+    $('libSelect').value=j.materialId.replace('db:','');
+    $('m1').textContent='Материал жүктелді және сақталды: '+j.subject+' — '+j.title;
     $('text').disabled=false;$('say').disabled=false;$('mk').disabled=false;
     addBubble('Материал жүктелді. Не түсіндіріп берейін? Немесе «Тест жасау» батырмасын басыңыз.','ai');
     $('chat').scrollIntoView({behavior:'smooth'});
@@ -335,7 +343,36 @@ $('retest').onclick=async function(){
   catch(e){$('m3').textContent=e.message}
   this.disabled=false;
 };
+/* ---- library ---- */
+async function loadLibrary(){
+  try{
+    var r=await fetch('/api/library'),list=await r.json();
+    if(!r.ok)throw new Error(list.error||'Қате');
+    var sel=$('libSelect');sel.textContent='';
+    var first=document.createElement('option');first.value='';first.textContent='Материалды таңдаңыз…';sel.appendChild(first);
+    list.forEach(function(m){
+      var o=document.createElement('option');o.value=m.id;o.textContent=m.subject+' — '+m.title;sel.appendChild(o);
+    });
+  }catch(e){$('libStatus').textContent='Тізімді жүктеу мүмкін болмады'}
+}
 
+$('libUse').onclick=async function(){
+  var sel=$('libSelect'),id=sel.value;
+  if(!id){$('libStatus').textContent='Алдымен тізімнен материалды таңдаңыз.';return}
+  this.disabled=true;$('libStatus').textContent='Жүктелуде…';
+  try{
+    var res=await post('/api/library/'+id,{});
+    materialId=res.materialId;chatHistory=[];
+    var label=sel.options[sel.selectedIndex].textContent;
+    $('libStatus').textContent='Таңдалды: '+label;
+    $('text').disabled=false;$('say').disabled=false;$('mk').disabled=false;
+    addBubble('Материал таңдалды: '+label+'. Не түсіндіріп берейін? Немесе «Тест жасау» батырмасын басыңыз.','ai');
+    $('chat').scrollIntoView({behavior:'smooth'});
+  }catch(e){$('libStatus').textContent=e.message}
+  this.disabled=false;
+};
+
+loadLibrary();
 /* ---- page effects ---- */
 var els=document.querySelectorAll('.reveal');
 if('IntersectionObserver' in window){
