@@ -39,11 +39,21 @@ app.post("/api/material", upload.single("file"), async (req, res) => {
     if (!f) return res.status(400).json({ error: "Файл не получен" });
     const isPdf = f.mimetype === "application/pdf" || f.originalname.toLowerCase().endsWith(".pdf");
     const raw = isPdf ? (await pdf(f.buffer)).text : f.buffer.toString("utf8");
-    const text = raw.normalize("NFKC");
-    if (text.trim().length < 200) return res.status(400).json({ error: "В файле почти нет текста (сканы не читаются)" });
-    const id = crypto.randomUUID();
-    materials.set(id, text.slice(0, 60000));
-    res.json({ materialId: id });
+    const text = raw.normalize("NFKC").trim();
+    if (text.length < 200) return res.status(400).json({ error: "В файле почти нет текста (сканы не читаются)" });
+
+    const subject = String(req.body.subject || "Жалпы").trim().slice(0, 100);
+    // multer отдаёт имена файлов в латинской кодировке, поэтому кириллицу чиним
+    const fileName = Buffer.from(f.originalname, "latin1").toString("utf8");
+    const title = fileName.replace(/\.(pdf|txt)$/i, "").slice(0, 200);
+
+    const { rows } = await db.query(
+      `INSERT INTO materials (subject, title, content) VALUES ($1, $2, $3)
+       ON CONFLICT (subject, title) DO UPDATE SET content = EXCLUDED.content
+       RETURNING id`,
+      [subject, title, text.slice(0, 60000)]
+    );
+    res.json({ materialId: "db:" + rows[0].id, subject, title });
   } catch (e) {
     console.error(e);
     res.status(500).json({ error: "Не удалось прочитать файл" });
