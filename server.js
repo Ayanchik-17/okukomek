@@ -131,4 +131,5 @@ app.post("/api/analyze", async (req, res) => {
   }
 });
 
-const PORT = process.env.PORT ||
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log("Сервер запущен: http://localhost:" + PORT));
