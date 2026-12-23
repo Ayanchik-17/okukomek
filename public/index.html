@@ -3,325 +3,499 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ОқуКөмек</title>
-<meta name="claude:search" content="Study helper website ОқуКөмек in Kazakh: upload a lecture, chat with an AI tutor, take a generated test and see weak topics. Navy, red and white university-style design: navy page with blueprint grid and white cards.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<title>МСПЗ · Сессияға дайындық</title>
+<meta name="claude:search" content="Қазақша МСПЗ (әлеуметтік-саяси білім модулі) пәнінен сессияға дайындық сайты: 1–30 дәріс бойынша теория, ескертпе карточкалар, жаттығу тесттері және 30 сұрақ пен 30 минуттық емтихан симуляторы. Flashcards, quiz және mock exam ұқсас.">
 <style>
-:root{--navy:#10265A;--navy-d:#0A1A40;--red:#C8102E;--red-d:#A60D26;--paper:#F3F6FC;--soft:#E6ECF8;--line:#D5DDEE;--muted:#47557A}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;font-size:clamp(16px,1.05vw,20px)}
-body{font-family:'Manrope',system-ui,sans-serif;color:var(--navy);line-height:1.6;background-color:var(--navy-d);
-  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),radial-gradient(90% 60% at 50% 0,#183272 0%,var(--navy-d) 70%);
-  background-size:32px 32px,32px 32px,100% 100%;background-attachment:fixed}
-body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:200px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27200%27%20viewBox%3D%270%200%20600%20200%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-opacity%3D%27.16%27%20stroke-width%3D%271.5%27%3E%3Cpath%20d%3D%27M0%20199H600%27/%3E%3Cpath%20d%3D%27M20%20199V120H80V199M20%20140H80M20%20160H80M35%20120V100H65V120%27/%3E%3Cpath%20d%3D%27M110%20199V90H190V199M110%2090L150%2060L190%2090M130%20199V150H170V199%27/%3E%3Cpath%20d%3D%27M230%20199V150Q230%20100%20290%20100Q350%20100%20350%20150V199M250%20199V150Q250%20118%20290%20118Q330%20118%20330%20150V199%27/%3E%3Cpath%20d%3D%27M390%20199V110H450V199M400%20110V90H440V110M420%2090V70M390%20130H450M390%20150H450M390%20170H450%27/%3E%3Cpath%20d%3D%27M480%20199V140H560V199M480%20140L520%20115L560%20140%27/%3E%3C/svg%3E") repeat-x bottom;pointer-events:none;z-index:0}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-nav{position:fixed;top:0;left:0;right:0;z-index:30;background:rgba(10,26,64,.96);border-bottom:3px solid var(--red)}
-nav ul{max-width:1760px;margin:0 auto;display:flex;gap:28px;justify-content:flex-end;list-style:none;padding:14px 4vw}
-nav a{color:#fff;text-decoration:none;font-size:.95rem;font-weight:500;padding-bottom:3px;border-bottom:2px solid transparent;transition:border-color .2s}
-nav a:hover{border-color:var(--red)}
-.sheet{position:relative;z-index:1;max-width:1760px;margin:0 auto;min-height:100vh;padding-top:52px}
-.demo{background:var(--soft);color:var(--navy);font-size:.85rem;text-align:center;padding:8px 14px;border-radius:6px;margin:12px 6% 0}
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:4vw;align-items:center;padding:9vh 4vw 8vh;position:relative;}
-h1{font-family:'Unbounded',system-ui,sans-serif;font-weight:900;font-size:clamp(2.6rem,7vw,6rem);line-height:1.02;letter-spacing:-.03em;color:#fff}
-h1::after{content:"";display:block;width:84px;height:7px;background:var(--red);margin-top:18px}
-.hero p{max-width:46ch;margin:24px 0 32px;font-size:1.1rem;color:#C9D3EA}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.btn{padding:13px 26px;border-radius:6px;text-decoration:none;border:2px solid transparent;font:inherit;font-weight:700;cursor:pointer;transition:background .2s,color .2s,transform .2s;display:inline-block}
-.btn.main{background:var(--red);color:#fff}.btn.main:hover{background:var(--red-d);transform:translateY(-2px)}
-.btn.navy{background:var(--navy);color:#fff}.btn.navy:hover{background:var(--navy-d)}
-.btn.ghost{border-color:#fff;color:#fff;background:transparent}.btn.ghost:hover{background:#fff;color:var(--navy)}
-.card .btn.ghost{border-color:var(--navy);color:var(--navy);background:#fff}.card .btn.ghost:hover{background:var(--navy);color:#fff}
-.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-.study{width:100%;max-width:620px;justify-self:center}
-.study svg{width:100%;height:auto;display:block;overflow:visible}
-.stamp{position:absolute;right:4vw;bottom:14px;border:1.5px solid #fff;background:var(--navy-d);font-size:.68rem;line-height:1.3;display:grid;grid-template-columns:auto auto;font-weight:700;color:#fff}
-.stamp span{padding:3px 9px;border:1px solid #fff;margin:-.75px}
-.stamp span:first-child{background:var(--red);color:#fff}
-section{padding:9vh 4vw}
-h2{font-family:'Unbounded',system-ui,sans-serif;font-weight:700;font-size:clamp(1.5rem,3.4vw,2.3rem);color:#fff;margin-bottom:34px}
-h2::after{content:"";display:block;width:56px;height:5px;background:var(--red);margin-top:12px}
-h3{font-family:'Unbounded',system-ui,sans-serif;font-size:1.05rem;color:var(--navy);margin-bottom:16px}
-.about{display:grid;grid-template-columns:1.1fr 1fr;gap:5vw}
-.about p{color:#C9D3EA}
-.about ul{list-style:none;padding:0;display:grid;gap:12px}
-.about li{background:#fff;border-left:5px solid var(--red);padding:14px 18px;border-radius:0 8px 8px 0;box-shadow:0 10px 30px rgba(0,0,0,.3)}
-.about li b{display:block;font-family:'Unbounded',system-ui,sans-serif;font-size:.9rem}
-.about li span{color:var(--muted);font-size:.95rem}
-@media(max-width:820px){.hero,.about{grid-template-columns:1fr}.study{order:-1;max-width:300px}.stamp{display:none}nav ul{gap:14px;justify-content:center}nav a{font-size:.82rem}.brand{display:none}}
-.how{}
-.row{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;padding:16px 22px;margin-bottom:12px;background:#fff;border-radius:8px;border-left:5px solid var(--red);box-shadow:0 10px 30px rgba(0,0,0,.3)}
-.row time{font-family:'Unbounded',system-ui,sans-serif;font-weight:900;font-size:1.5rem;color:var(--red)}
-.row a{padding:9px 20px;border:2px solid var(--navy);border-radius:6px;text-decoration:none;font-weight:700;font-size:.9rem;background:#fff;transition:background .2s,color .2s}
-.row a:hover{background:var(--navy);color:#fff}
-@media(max-width:600px){.row{grid-template-columns:48px 1fr}.row a{grid-column:1/-1;justify-self:start}}
-.app{}
-.card{background:#fff;border-top:5px solid var(--red);border-radius:8px;padding:24px;margin-bottom:22px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
-input[type=file]{display:block;margin-bottom:14px;color:var(--navy);max-width:100%}
-.msg{margin-top:10px;font-size:.92rem;color:var(--muted);min-height:1.3em}
-.chat{border:1.5px solid var(--line);border-radius:8px;overflow:hidden}
-.log{height:clamp(340px,50vh,540px);overflow-y:auto;padding:16px;background:var(--paper);display:flex;flex-direction:column;gap:10px}
-.bubble{max-width:86%;padding:11px 15px;border-radius:12px;word-wrap:break-word;white-space:pre-wrap;color:var(--navy)}
-.bubble.ai{align-self:flex-start;background:var(--soft);border-bottom-left-radius:3px}
-.bubble.me{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:3px}
-.bubble.wait{opacity:.6;font-style:italic}
-.compose{display:flex;gap:10px;padding:12px;background:#fff;border-top:1.5px solid var(--line);align-items:flex-end}
-.compose textarea{flex:1;min-height:46px;max-height:140px;resize:vertical;padding:11px 13px;border:1.5px solid var(--navy);border-radius:6px;font:inherit;color:var(--navy);background:#fff}
-.compose textarea:disabled{background:var(--paper);border-color:var(--line)}
-.tools{display:flex;gap:14px;align-items:center;margin-top:16px;flex-wrap:wrap}
-.q{margin:0 0 24px}
-.q p{color:var(--red);font-weight:700;font-size:1.05rem;margin-bottom:10px}
-.q label{display:block;padding:10px 14px;margin-bottom:7px;border:1.5px solid var(--line);border-radius:6px;background:var(--paper);color:var(--navy);cursor:pointer;transition:border-color .15s,background .15s}
-.q label:hover{border-color:var(--navy)}
-.q label:has(input:checked){border-color:var(--navy);background:var(--soft);font-weight:600}
-.q input{margin-right:10px;accent-color:var(--navy)}
-.bar{margin-bottom:14px}.bar .l{display:flex;justify-content:space-between;gap:10px;margin-bottom:5px;font-weight:600}
-.track{height:12px;border-radius:99px;background:var(--soft);overflow:hidden}
-.fill{height:100%;width:0;border-radius:99px;transition:width 1.2s ease}
-.plan{margin-top:12px;padding:12px 16px;border-left:5px solid var(--red);background:var(--paper);border-radius:0 8px 8px 0;color:var(--navy)}
-.plan b{display:block}.plan small{color:var(--muted)}
-footer{background:var(--navy-d);color:#fff;padding:7vh 4vw;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:end;border-top:5px solid var(--red)}
-footer .big{font-family:'Unbounded',system-ui,sans-serif;font-weight:900;font-size:clamp(1.6rem,4.5vw,3rem);line-height:1.1}
-footer ul{list-style:none;padding:0;display:flex;gap:20px}
-footer a{color:#fff;text-decoration:none;border-bottom:2px solid var(--red)}
-.brand{margin-right:auto}.brand a{display:flex;align-items:center;gap:10px;font-family:'Unbounded',system-ui,sans-serif;font-weight:900;font-size:1rem;border:0}
-@media(min-width:1100px){#quiz{columns:2;column-gap:40px}.q{break-inside:avoid}}
-[hidden]{display:none!important}
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease}
-.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.fill{transition:none}html{scroll-behavior:auto}}
+:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#1d2330;--mut:#667085;--ac:#c2410c;--ok:#15803d;--bad:#b91c1c;--ln:#e4dccb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161c;--card:#1d212b;--ink:#eceff4;--mut:#9aa3b2;--ac:#fb923c;--ok:#4ade80;--bad:#f87171;--ln:#2e3441}}
+:root[data-theme="dark"]{--bg:#14161c;--card:#1d212b;--ink:#eceff4;--mut:#9aa3b2;--ac:#fb923c;--ok:#4ade80;--bad:#f87171;--ln:#2e3441}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+h1{font:700 28px/1.15 Georgia,"Times New Roman",serif;margin:6px 0 2px}
+h2{font:700 20px Georgia,serif;margin:0 0 8px}
+.sub{color:var(--mut);margin:0 0 14px}
+nav{display:flex;gap:6px;overflow-x:auto;margin:10px 0 16px;border-bottom:2px solid var(--ln);padding-bottom:8px}
+nav button{flex:none;background:none;border:0;color:var(--mut);font:600 15px inherit;padding:8px 12px;border-radius:8px;cursor:pointer}
+nav button.on{background:var(--ac);color:#fff}
+.c{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:16px;margin-bottom:12px}
+.b{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:10px 16px;font:600 15px inherit;cursor:pointer}
+.b.g{background:none;color:var(--ink);border:1px solid var(--ln)}
+.o{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--ln);border-radius:10px;padding:11px 13px;margin:8px 0;font:inherit;cursor:pointer}
+.o.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.o.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card))}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.tag{font-size:12px;color:var(--ac);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.fc{min-height:190px;display:flex;flex-direction:column;justify-content:center;text-align:center;cursor:pointer;font-size:19px}
+.fc small{color:var(--mut);font-size:13px}
+.tm{font:700 22px ui-monospace,monospace;color:var(--ac)}
+details{margin-bottom:10px}summary{cursor:pointer;font-weight:700;padding:12px 14px;background:var(--card);border:1px solid var(--ln);border-radius:10px}
+details ul{margin:8px 0 0;padding-left:22px}details li{margin:5px 0}
+select{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--ln);background:var(--card);color:var(--ink)}
+.bar{height:6px;background:var(--ln);border-radius:4px;margin:8px 0 14px}.bar i{display:block;height:100%;background:var(--ac);border-radius:4px}
+.big{font:700 54px Georgia,serif;color:var(--ac);margin:4px 0}
 </style>
 </head>
-<body id="top">
-<nav><ul>
-  <li class="brand"><a href="#top"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><polygon points="3,12 16,4 29,12" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="9" r="1.8" fill="#C8102E"/><path d="M3 21Q10 19 16 22Q22 19 29 21V29Q22 27 16 30Q10 27 3 29Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M16 22V30" stroke="#fff" stroke-width="1.8"/><path d="M10 13V18M16 13V18M22 13V18" stroke="#fff" stroke-width="2"/></svg>ОқуКөмек</a></li>
-  <li><a href="#about">Біз туралы</a></li>
-  <li><a href="#how">Қалай жұмыс істейді</a></li>
-  <li><a href="#app">Көмекші</a></li>
-  <li><a href="#contact">Байланыс</a></li>
-</ul></nav>
-
-<div class="sheet">
-
-<header class="hero">
-  <div class="copy">
-    <h1>ОқуКөмек</h1>
-    <p>Материалды жүктеңіз, жасанды интеллектпен сөйлесіп түсініңіз, соңында тест тапсырыңыз.</p>
-    <div class="cta"><a class="btn main" href="#app">Бастау</a><a class="btn ghost" href="#how">Қалай жұмыс істейді</a></div>
-  </div>
-  <div class="study" aria-hidden="true">
-    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="200" cy="215" r="172" fill="none" stroke="#fff" stroke-opacity=".28" stroke-dasharray="6 8"/>
-      <g stroke="#fff" stroke-opacity=".3" stroke-width="1.5" stroke-dasharray="4 5" fill="none">
-        <path d="M90 84L150 150M312 70L250 140M92 178L132 196M306 180L268 196"/>
-      </g>
-      <g transform="translate(0,70)">
-        <path d="M52 172 Q132 146 200 180 Q268 146 348 172 L348 296 Q268 268 200 306 Q132 268 52 296 Z" fill="#1B3A82" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>
-        <path d="M66 168 Q134 146 200 178 L200 292 Q134 262 66 284 Z" fill="#DCE6FA"/>
-        <path d="M334 168 Q266 146 200 178 L200 292 Q266 262 334 284 Z" fill="#DCE6FA"/>
-        <g stroke="#10265A" stroke-width="3" stroke-linecap="round" fill="none" opacity=".4">
-          <path d="M88 204 Q124 194 160 212"/><path d="M88 226 Q124 216 160 234"/><path d="M88 248 Q124 238 160 256"/>
-          <path d="M312 204 Q276 194 240 212"/><path d="M312 226 Q276 216 240 234"/><path d="M312 248 Q276 238 240 256"/>
-        </g>
-        <path d="M200 178 L200 292" stroke="#10265A" stroke-width="2.5"/>
-        <path d="M262 190 L262 270 L274 259 L286 270 L286 186 Z" fill="#C8102E"/>
-      </g>
-      <g>
-        <rect x="124" y="238" width="152" height="10" fill="#fff"/>
-        <rect x="145" y="178" width="14" height="60" fill="#fff"/><rect x="142" y="172" width="20" height="7" fill="#fff"/><rect x="177" y="178" width="14" height="60" fill="#fff"/><rect x="174" y="172" width="20" height="7" fill="#fff"/><rect x="209" y="178" width="14" height="60" fill="#fff"/><rect x="206" y="172" width="20" height="7" fill="#fff"/><rect x="241" y="178" width="14" height="60" fill="#fff"/><rect x="238" y="172" width="20" height="7" fill="#fff"/>
-        <rect x="128" y="158" width="144" height="14" fill="#fff"/>
-        <polygon points="120,158 200,112 280,158" fill="#1B3A82" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
-        <circle cx="200" cy="142" r="8" fill="#C8102E" stroke="#fff" stroke-width="2.5"/>
-      </g>
-      <g><path d="M30 56h66a10 10 0 0110 10v28a10 10 0 01-10 10H62l-14 12v-12H30a10 10 0 01-10-10V66a10 10 0 0110-10z" fill="#fff"/>
-        <circle cx="44" cy="80" r="5" fill="#10265A"/><circle cx="63" cy="80" r="5" fill="#10265A"/><circle cx="82" cy="80" r="5" fill="#C8102E"/></g>
-      <g><rect x="314" y="40" width="68" height="40" rx="8" fill="#fff"/><text x="348" y="68" text-anchor="middle" font-family="Unbounded,system-ui,sans-serif" font-weight="700" font-size="20" fill="#C8102E">A+</text></g>
-      <g><rect x="12" y="152" width="80" height="62" rx="8" fill="#fff"/>
-        <rect x="26" y="176" width="14" height="24" fill="#10265A"/><rect x="46" y="164" width="14" height="36" fill="#10265A"/><rect x="66" y="188" width="14" height="12" fill="#C8102E"/></g>
-      <g><rect x="306" y="150" width="82" height="66" rx="8" fill="#fff"/>
-        <path d="M320 170l6 6 12-13" stroke="#C8102E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M346 171h28" stroke="#10265A" stroke-width="4" stroke-linecap="round"/>
-        <path d="M320 198l6 6 12-13" stroke="#10265A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M346 199h28" stroke="#10265A" stroke-width="4" stroke-linecap="round"/></g>
-    </svg>
-  </div>
-  <div class="stamp" aria-hidden="true"><span>ОқуКөмек</span><span>01</span><span>Оқу көмекшісі</span><span>ЖИ</span></div>
-</header>
-
-<section class="about" id="about">
-  <div class="reveal">
-    <h2>Біз туралы</h2>
-    <p>ОқуКөмек — оқулықты, конспектіні немесе кез келген материалды түсінуге көмектесетін жасанды интеллект. Файлды жүктеңіз, түсініксіз жерін сұраңыз, ал соңында білімді тестпен тексеріп, әлсіз тақырыптарды біліңіз.</p>
-  </div>
-  <ul class="reveal">
-    <li><b>Түсіндіру</b><span>Күрделі тақырыпты қарапайым тілмен айтып береді.</span></li>
-    <li><b>Тест</b><span>Материал бойынша сұрақтар жасайды.</span></li>
-    <li><b>Талдау</b><span>Қай тақырып әлсіз екенін көрсетіп, қайталау жоспарын ұсынады.</span></li>
-  </ul>
-</section>
-
-<section class="how" id="how">
-  <h2 class="reveal">Қалай жұмыс істейді</h2>
-  <div class="reveal">
-    <div class="row"><time>01</time><span>Материалды жүктеңіз (PDF, TXT немесе MD)</span><a href="#app">Жүктеу</a></div>
-    <div class="row"><time>02</time><span>Жасанды интеллектке сұрақ қойып, тақырыпты түсініңіз</span><a href="#chat">Сөйлесу</a></div>
-    <div class="row"><time>03</time><span>Тест тапсырып, әлсіз тақырыптарыңызды біліңіз</span><a href="#quizcard">Тест</a></div>
-  </div>
-</section>
-
-<section class="app" id="app">
-  <h2 class="reveal">Көмекші</h2>
-
-  <div class="card" id="s1">
-    <h3>Материал жүктеу</h3>
-    <input type="file" id="file" accept=".pdf,.txt,.md" aria-label="Материал файлы">
-    <button class="btn main" id="up">Жүктеу</button>
-    <div class="msg" id="m1" role="status"></div>
-  </div>
-
-  <div class="card" id="chat">
-    <h3>Жасанды интеллекті бар чат</h3>
-    <div class="chat">
-      <div class="log" id="log" aria-live="polite">
-        <div class="bubble ai">Сәлем! Алдымен материалды жүктеңіз, содан кейін түсінбеген жеріңізді сұраңыз.</div>
-      </div>
-      <div class="compose">
-        <textarea id="text" placeholder="Сұрағыңызды жазыңыз…" aria-label="Сұрақ" disabled></textarea>
-        <button class="btn navy" id="say" disabled>Жіберу</button>
-      </div>
-    </div>
-    <div class="tools">
-      <button class="btn ghost" id="mk" disabled>Тест жасау</button>
-      <div class="msg" id="m4" role="status" style="margin:0"></div>
-    </div>
-  </div>
-
-  <div class="card" id="quizcard" hidden>
-    <h3>Тест</h3>
-    <div id="quiz"></div>
-    <button class="btn main" id="send">Жауаптарды тексеру</button>
-    <div class="msg" id="m2" role="status"></div>
-  </div>
-
-  <div class="card" id="s3" hidden>
-    <h3>Нәтиже</h3>
-    <div id="bars"></div>
-    <div id="plan"></div>
-    <button class="btn main" id="retest" hidden style="margin-top:18px">Әлсіз тақырыптар бойынша қайта тест</button>
-    <div class="msg" id="m3" role="status"></div>
-  </div>
-</section>
-
-<footer id="contact">
-  <div class="big">Бізге жазыңыз</div>
-  <ul><li><a href="#">Instagram</a></li><li><a href="#">YouTube</a></li><li><a href="#">Telegram</a></li></ul>
-</footer>
+<body>
+<div class="w">
+<div class="tag">МСПЗ · 1–30 дәріс</div>
+<h1>Сессияға дайындық</h1>
+<p class="sub">Әлеуметтану мен саясаттану: теория, карточкалар, 300-ден астам тест және емтихан симуляторы.</p>
+<nav id="nav"></nav>
+<div id="v"></div>
 </div>
-
 <script>
-var DEMO=false;
-
-var materialId=null,questions=[],weak=[],chatHistory=[];
-var $=function(id){return document.getElementById(id)};
-function post(url,body){return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Қате');return j})})}
-function el(tag,text,cls){var e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
-function color(v){return v<50?'#C8102E':v<75?'#4A67AE':'#10265A'}
-
-/* ---- chat ---- */
-function addBubble(text,cls){var b=el('div',text,'bubble '+cls);$('log').appendChild(b);$('log').scrollTop=$('log').scrollHeight;return b}
-
-$('up').onclick=async function(){
-  var f=$('file').files[0];if(!f&&!DEMO){$('m1').textContent='Алдымен файл таңдаңыз.';return}
-  this.disabled=true;$('m1').textContent='Материал оқылуда…';
-  try{
-    var fd=new FormData();if(f)fd.append('file',f);
-    var r=await fetch('/api/material',{method:'POST',body:fd}),j=await r.json();
-    if(!r.ok)throw new Error(j.error||'Қате');
-    materialId=j.materialId;chatHistory=[];
-    $('m1').textContent='Материал жүктелді: '+(f?f.name:'demo.txt');
-    $('text').disabled=false;$('say').disabled=false;$('mk').disabled=false;
-    addBubble('Материал жүктелді. Не түсіндіріп берейін? Немесе «Тест жасау» батырмасын басыңыз.','ai');
-    $('chat').scrollIntoView({behavior:'smooth'});
-  }catch(e){$('m1').textContent=e.message}
-  this.disabled=false;
-};
-
-async function ask(){
-  var t=$('text').value.trim();if(!t||!materialId)return;
-  $('text').value='';$('say').disabled=true;$('text').disabled=true;
-  addBubble(t,'me');var w=addBubble('Ойланып жатыр…','ai wait');
-  try{
-    var res=await post('/api/chat',{materialId:materialId,message:t,history:chatHistory});
-    w.className='bubble ai';w.textContent=res.reply;
-    chatHistory.push({role:'user',content:t},{role:'assistant',content:res.reply});
-  }catch(e){w.className='bubble ai';w.textContent='Қате: '+e.message}
-  $('log').scrollTop=$('log').scrollHeight;
-  $('say').disabled=false;$('text').disabled=false;$('text').focus();
-}
-$('say').onclick=ask;
-$('text').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask()}});
-
-/* ---- quiz ---- */
-function renderQuiz(){
-  var box=$('quiz');box.textContent='';
-  questions.forEach(function(q,i){
-    var d=el('div',null,'q');d.appendChild(el('p',(i+1)+'. '+q.question));
-    q.options.forEach(function(o,k){
-      var l=document.createElement('label'),r=document.createElement('input');
-      r.type='radio';r.name='q'+i;r.value=k;l.appendChild(r);l.appendChild(document.createTextNode(o));d.appendChild(l);
-    });
-    box.appendChild(d);
-  });
-  $('quizcard').hidden=false;$('s3').hidden=true;$('m2').textContent='';
-  $('quizcard').scrollIntoView({behavior:'smooth'});
-}
-
-$('mk').onclick=async function(){
-  this.disabled=true;$('m4').textContent='Тест жасалуда…';
-  try{questions=(await post('/api/quiz',{materialId:materialId})).questions;$('m4').textContent='';renderQuiz()}
-  catch(e){$('m4').textContent=e.message}
-  this.disabled=false;
-};
-
-$('send').onclick=async function(){
-  var answers=questions.map(function(q,i){var c=document.querySelector('input[name=q'+i+']:checked');return c?+c.value:-1});
-  if(answers.indexOf(-1)>-1){$('m2').textContent='Барлық сұраққа жауап беріңіз.';return}
-  this.disabled=true;$('m2').textContent='Талдау жүріп жатыр…';
-  try{
-    var res=await post('/api/analyze',{questions:questions,answers:answers});
-    weak=res.weak;
-    var bars=$('bars');bars.textContent='';
-    res.topics.forEach(function(t){
-      var b=el('div',null,'bar'),l=el('div',null,'l');l.appendChild(el('span',t.topic));l.appendChild(el('b',t.percent+'%'));
-      var tr=el('div',null,'track'),fl=el('div',null,'fill');fl.style.width='0';fl.style.background=color(t.percent);tr.appendChild(fl);
-      b.appendChild(l);b.appendChild(tr);bars.appendChild(b);
-      setTimeout(function(){fl.style.width=t.percent+'%'},50);
-    });
-    var plan=$('plan');plan.textContent='';
-    res.plan.forEach(function(p){
-      var d=el('div',null,'plan');d.appendChild(el('b',p.topic));d.appendChild(el('span',p.explain));
-      d.appendChild(el('br'));d.appendChild(el('small','Қайталау: '+p.practice+(p.source?' ('+p.source+')':'')));plan.appendChild(d);
-    });
-    $('retest').hidden=!weak.length;
-    $('m3').textContent=weak.length?'':'Барлық тақырып жақсы меңгерілген.';
-    $('s3').hidden=false;$('s3').scrollIntoView({behavior:'smooth'});$('m2').textContent='';
-  }catch(e){$('m2').textContent=e.message}
-  this.disabled=false;
-};
-
-$('retest').onclick=async function(){
-  this.disabled=true;$('m3').textContent='Жаңа сұрақтар жасалуда…';
-  try{questions=(await post('/api/quiz',{materialId:materialId,weakTopics:weak})).questions;$('m3').textContent='';renderQuiz()}
-  catch(e){$('m3').textContent=e.message}
-  this.disabled=false;
-};
-
-/* ---- page effects ---- */
-var els=document.querySelectorAll('.reveal');
-if('IntersectionObserver' in window){
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
-  els.forEach(function(el,i){el.style.transitionDelay=(i%3)*120+'ms';io.observe(el)});
-}else{els.forEach(function(el){el.classList.add('in')})}
-
+const G=["1–2 Әлеуметтану негіздері","3–4 Зерттеу және стратификация","5–6 Әлеуметтену, отбасы","7–8 Мәдениет, дін, білім","9–10 Инклюзия, пәнаралық","11–12 Саясаттану, тарихы","13–14 Билік, элита","15–16 Мемлекет, режим","17–18 Сайлау, партиялар","19–20 Қақтығыс, әлемдік саясат","21–22 Мәдениет, семиотика","23–24 Номадизм, арғытүркілер","25–26 Ортағасыр, түркі мұрасы","27–28 Қазақ мәдениетінің тарихы","29–30 Жаһандану, мәдени саясат"];
+// [топ, сұрақ, дұрыс, қате1, қате2, қате3]
+const Q=[
+[0,"Әлеуметтанудың зерттеу объектісі қандай?","Тұтас әлеуметтік шындық ретіндегі қоғам","Жеке адам психикасы","Билік және мемлекет","Қоғамның өткені"],
+[0,"Құрылымдық функционализмнің негізін салушылар кімдер?","Дюркгейм, Парсонс","Маркс, Вебер","Мид, Блумер","Конт, Спенсер"],
+[0,"Символдық интеракционизм қай талдау деңгейіне жатады?","Микро","Макро","Жаһандық","Институционалдық"],
+[0,"Екі цехтың еңбекақы үшін ереуілі қай теорияға мысал?","Конфликт теориясы","Функционализм","Интеракционизм","Позитивизм"],
+[0,"Қайсысы әлеуметтанудың қызметі емес?","Бұйрықтық","Теориялық-танымдық","Болжамдық","Дүниетанымдық"],
+[1,"Гипотеза дегеніміз не?","Тексерілетін сұрақтың болжамды жауабы","Зерттеу нәтижесі","Іріктеме көлемі","Анкета түрі"],
+[1,"Тәуелсіз айнымалы қандай?","Себеп деп қарастырылатын фактор","Біз түсіндіретін нәтиже","Байланысты бұрмалайтын фактор","Іріктеме типі"],
+[1,"Операционализация дегеніміз не?","Ұғымды өлшенетін индикаторға айналдыру","Іріктеме жасау","Есеп жазу","Сауалнама тарату"],
+[1,"Жас, аудан бойынша топтарға бөліп, пропорционалды үлес алу қай іріктеме?","Стратификацияланған","Кездейсоқ","Квоталық","Қарлы кесек"],
+[1,"Бір респондент келесісін ұсынатын іріктеме қалай аталады?","Қарлы кесек","Квоталық","Кездейсоқ","Стратификацияланған"],
+[1,"Бір топты ұзақ уақыт қайталап бақылайтын зерттеу қалай аталады?","Лонгитюдтік","Көлденең","Барлау","Сипаттамалық"],
+[1,"Валидтілік дегеніміз не?","Құралдың дәл өлшеуі тиіс нәрсені өлшеуі","Қайта өлшегенде нәтиженің тұрақтылығы","Іріктеменің үлкендігі","Респонденттің келісімі"],
+[1,"Сорокиннің стратификация критерийлеріне қайсысы кірмейді?","Жас","Табыс","Билік","Бедел"],
+[1,"Вебер бойынша теңсіздіктің үш өлшемі қандай?","Тап, мәртебе, партия","Табыс, билік, бедел","Экономикалық, мәдени, әлеуметтік","Ядро, жартылай периферия, периферия"],
+[1,"«Ядро, жартылай периферия, периферия» теориясының авторы кім?","Валлерстайн","Бурдьё","Парето","Гофман"],
+[1,"Бурдьё бойынша мәдени капитал деген не?","Білім, әдеп, талғам, эрудиция","Ақша және мүлік","Пайдалы байланыстар","Билікке қатынас"],
+[2,"Бастапқы әлеуметтенудің негізгі агенті кім?","Отбасы","Мектеп","Құрдастар тобы","БАҚ"],
+[2,"«Айнадағы Мен» теориясын кім ұсынды?","Ч. Кули","Дж. Мид","И. Гофман","М. Вебер"],
+[2,"«Жалпыланған басқа» ұғымы кімнің теориясында?","Дж. Мид","Ч. Кули","Г. Блумер","Э. Дюркгейм"],
+[2,"Мидтің «Me» («Өзім») бөлігі қандай?","Қоғам талаптарын сіңірген, әлеуметтенген бөлік","Спонтанды, шығармашылық бөлік","Биологиялық бөлік","Жасырын бөлік"],
+[2,"Қайсысы отбасының функциясы емес?","Заң шығарушылық","Репродуктивтік","Экономикалық","Эмоционалдық қолдау"],
+[2,"Нуклеарлық отбасы деген не?","Ерлі-зайыптылар мен балалар","Бірнеше ұрпақ бірге","Бір ата-ана мен бала","Қайта некеден құралған"],
+[3,"«Этноцентризм» терминін кім енгізді?","У. Самнер","М. Вебер","Э. Дюркгейм","Р. Мертон"],
+[3,"Сепир-Уорф гипотезасы нені айтады?","Тіл ойлау мен әлемді қабылдауға әсер етеді","Мәдениет туа біткен","Дін қоғамды біріктіреді","Тіл тек коммуникация құралы"],
+[3,"Дюркгейм бойынша дін не?","Қасиетті нәрселерге қатысты наным-сенімдер жүйесі","Экономикалық өсім факторы","Таптық күрес құралы","Жеке сенім ғана"],
+[3,"Вебердің «Протестанттық этика…» еңбегі нені көрсетеді?","Дін экономикалық мінез-құлыққа әсер етеді","Дін қоғамды тек біріктіреді","Дін жойылып барады","Капитализм дінге қарсы"],
+[3,"Мертон бойынша білім берудің жасырын функциясы қайсысы?","Оқу барысында достасу, әлеуметтік байланыс","Диплом алу","Дағды қалыптастыру","Білім беру"],
+[3,"Секуляризация дегеніміз не?","Діннің қоғамдағы әсерінің біртіндеп азаюы","Діннің күшеюі","Мәдени релятивизм","Субмәдениеттің пайда болуы"],
+[4,"Үш кезеңнің үшіншісі: сегрегация → интеграция → ?","Инклюзия","Стигматизация","Изоляция","Реабилитация"],
+[4,"Мүгедектіктің әлеуметтік моделі бойынша проблема қайда?","Бейімделмеген ортада","Адамның денсаулығында","Отбасында","Мемлекет бюджетінде"],
+[4,"Стигма теориясының авторы кім?","И. Гофман","Л. Выготский","Р. Мейс","Дж. Ролз"],
+[4,"Инклюзивті білім берудің халықаралық негізін қалаған құжат қайсы?","ЮНЕСКО Саламанка декларациясы, 1994","БҰҰ Жалпы декларациясы, 1948","Болон декларациясы","Рио декларациясы"],
+[4,"Universal Design жеті принципін кім ұсынды?","Рон Мейс","Эрвин Гофман","Пьер Бурдьё","Курт Левин"],
+[4,"Кастельс қоғамды қалай атады?","Желі қоғамы","Тәуекел қоғамы","Тұтыну қоғамы","Өнеркәсіп қоғамы"],
+[4,"Органицизмді ұсынған ғалым кім?","Г. Спенсер","О. Конт","М. Вебер","Дж. Мид"],
+[5,"Саясаттанудың зерттеу пәні не?","Саяси билікке қатысты заңдылықтар, саяси жүйенің қызмет ету механизмдері","Тұтас қоғам","Саясат пен билік саласының бәрі, объект ретінде","Мемлекет тарихы"],
+[5,"Бихевиористік әдіс нені зерттейді?","Адамдардың саяси мінез-құлқын","Институттардың құрылымын","Елдерді салыстыруды","Жүйені тұтастай"],
+[5,"«Үкімдар» авторы және саясаттың дербестенуі кіммен байланысты?","Макиавелли","Аристотель","Гоббс","Руссо"],
+[5,"«Левиафан» авторы кім?","Т. Гоббс","Дж. Локк","Ш. Монтескье","Ж.-Ж. Руссо"],
+[5,"Билікті үш тармаққа бөлу теориясын кім ұсынды?","Монтескье","Руссо","Локк","Токвиль"],
+[6,"Вебер бойынша легитимділіктің үш түрі қайсы емес?","Идеологиялық","Дәстүрлі","Харизматикалық","Рационалды-құқықтық"],
+[6,"Сарапшылық билік негізі неге сүйенеді?","Білім мен біліктілікке","Лауазымға","Жазалау мүмкіндігіне","Тұлғаға құрметке"],
+[6,"Льюкс бойынша «күн тәртібін бақылау» қай өлшемге жатады?","Екінші өлшем","Бірінші өлшем","Үшінші өлшем","Төртінші өлшем"],
+[6,"«Олигархияның темір заңы» кімдікі?","Р. Михельс","В. Парето","Г. Моска","Ч. Миллс"],
+[6,"«Элиталар айналымы» («арыстандар мен түлкілер») кімдікі?","В. Парето","Г. Моска","Й. Шумпетер","Р. Даль"],
+[6,"Левиннің көшбасшылық стильдері қандай?","Авторитарлық, демократиялық, либералдық","Харизматикалық, дәстүрлі, құқықтық","Ситуациялық, тұлғалық, психологиялық","Қатаң, жұмсақ, аралас"],
+[7,"Еллинек бойынша мемлекеттің үш элементі қандай?","Аумақ, халық, егемен билік","Заң, салық, армия","Үкімет, парламент, сот","Партия, БАҚ, ұйымдар"],
+[7,"Заңды күш қолдану монополиясы кімнің мемлекет анықтамасында?","М. Вебер","Т. Гоббс","Дж. Локк","К. Маркс"],
+[7,"ҚР Конституциясының 2-бабы бойынша Қазақстан қандай?","Президенттік басқарудағы унитарлық мемлекет","Парламенттік республика","Федерация","Конфедерация"],
+[7,"Д. Истон моделінде жүйенің «кірісі» не?","Талаптар және қолдау","Заңдар мен бюджет","Бағдарламалар","Сот шешімдері"],
+[7,"Қайсысы тоталитарлық режимнің белгісі?","Жалғыз идеология және жалғыз партия","Еркін БАҚ","Бәсекелі сайлау","Билікті бөлу"],
+[7,"Қайсысы азаматтық қоғам институты?","ҮЕҰ және қорлар","Армия","Полиция","Сот"],
+[0,"Әлеуметтанудың пәні қандай?","Әлеуметтік қатынастар, құрылымдар, институттар, процестер","Тұтас қоғам","Жеке психика","Мәдени мұра"],
+[0,"Қоғам тірі ағзаға ұқсайды дейтін теория?","Функционализм","Конфликт теориясы","Интеракционизм","Феноменология"],
+[0,"Блумер қай бағыттың өкілі?","Символдық интеракционизм","Функционализм","Конфликт теориясы","Позитивизм"],
+[0,"Маркс пен Вебер қай теорияның негізін салушылар?","Конфликт теориясы","Функционализм","Интеракционизм","Органицизм"],
+[0,"Теория дегеніміз не?","Тексерілетін болжам жасауға мүмкіндік беретін ұғымдар жүйесі","Жеке пікір","Статистикалық кесте","Зерттеу әдісі"],
+[0,"Макро деңгей нені зерттейді?","Қоғам мен ірі құрылымдарды","Адамдардың күнделікті әрекетін","Жеке тұлғаны","Тек отбасын"],
+[0,"Психология қоғамға қай қырынан қарайды?","Жеке адамның психикасы","Билік","Мәдениет","Өткен"],
+[0,"Мәдениеттану нені зерттейді?","Мәдениет пен құндылықтарды","Билікті","Өндірісті","Психиканы"],
+[0,"Жаңа қызметкердің ұжым сленгіне үйренуі қай көзқарасқа мысал?","Символдық интеракционизм","Функционализм","Конфликт теориясы","Позитивизм"],
+[0,"Кадр бөлімі, бухгалтерия және өндірістің бірлесіп жұмысы қай көзқарас?","Функционализм","Конфликт теориясы","Интеракционизм","Релятивизм"],
+[0,"Практикалық қызмет нені білдіреді?","Нақты әлеуметтік мәселелерді шешуге көмектеседі","Даму үрдістерін болжайды","Қоғамның құрылысын түсіндіреді","Көзқарас қалыптастырады"],
+[0,"Болжамдық қызмет нені білдіреді?","Қоғам дамуының үрдістерін болжайды","Мәселелерді шешеді","Қоғамды түсіндіреді","Көзқарас қалыптастырады"],
+[0,"Әлеуметтану сәулетшіге не береді?","Әлеуметтік қажеттіліктерді ескеріп жобалауды","Құрылыс материалын таңдауды","Смета есептеуді","Жерді өлшеуді"],
+[0,"Конт әлеуметтануды қалай атады?","«Ғылымдар ғылымы»","«Қоғам айнасы»","«Тәуекел ғылымы»","«Мәдениет ілімі»"],
+[1,"Сипаттамалық зерттеу нені береді?","Құбылыстың тұтас көрінісін: кім, қанша, қайда","Себеп-салдарлық байланысты","Бастапқы бағдарды","Гипотезаны тексеруді"],
+[1,"Талдамалық зерттеу не істейді?","Себеп-салдарлық байланыстарды анықтайды","Тек сипаттайды","Пилот жасайды","Тек іріктеме алады"],
+[1,"Барлау (пилоттық) зерттеуі қандай?","Шағын іріктемелі, бастапқы бағдар беретін","Ең терең","Ең ұзақ","Ең қымбат"],
+[1,"Зерттеудің бірінші кезеңі қайсы?","Бағдарламаны әзірлеу","Далалық кезең","Деректерді талдау","Есеп жазу"],
+[1,"Бас жиынтық дегеніміз не?","Бізді қызықтыратын барлық нысандар","Сауалнама жүргізілетін бөлік","Квота","Гипотеза"],
+[1,"Квоталық іріктеме қандай?","Белгілер бойынша квота қойылып, ішінде еркін таңдалады","Әркімнің ықтималдығы тең","Бір-бірін ұсынады","Страталарға пропорционал"],
+[1,"Анкеталау қандай әдіс?","Стандартталған сұрақтарды қатысушылар өздері толтырады","Жеке әңгіме","Табиғи бақылау","Жасанды жағдай"],
+[1,"Эксперименттің мақсаты не?","Себеп-салдарлық байланысты тексеру","Пікірді білу","Мәтінді санау","Халық санын анықтау"],
+[1,"Контент-талдау қай әдіске жатады?","Құжаттарды талдау","Сауалнама","Бақылау","Эксперимент"],
+[1,"Сапалық әдістің мақсаты не?","Мағынасын, тереңдігін түсіну","Өлшеу, санау","Ірі іріктеме жасау","Статистика есептеу"],
+[1,"Big Data шектеуі қандай?","Тек цифрлық із қалдыратын адамдарды қамтиды","Деректер өте аз","Анкета қымбат","Уақыт туралы ақпарат жоқ"],
+[1,"Трендтік зерттеу дегеніміз не?","Бір жиынтықтан әртүрлі іріктемелерді қайталап зерттеу","Бір топты бақылау","Бір реттік кесінді","Пилот зерттеу"],
+[1,"Көлденең (кросс-секциялық) зерттеу дегеніміз не?","Белгілі бір сәттегі бір реттік кесінді","Ұзақ бақылау","Қайталау зерттеу","Эксперимент"],
+[1,"«Зиян келтірме» қағидаты не дейді?","Қатысушыларға зиян келтірмеу керек","Деректерді сатпау керек","Тек ересектерді зерттеу керек","Қаржыландыруды сақтау керек"],
+[1,"Қол жеткізілген мәртебеге қайсысы мысал?","Студент","Жыныс","Ұлт","Туған жер"],
+[1,"Абсолюттік кедейлік дегеніміз не?","Табыс күнкөріс минимумынан төмен","Орташа деңгейден төмен табыс","Жұмыссыздық","Қарыздың болуы"],
+[1,"Касталар жүйесінің белгісі қандай?","Мәртебе тек туғаннан беріледі","Ашық жүйе","Экономикалық негіз","Заңмен мобильді"],
+[1,"Таптар жүйесі қандай?","Ашық, экономикалық жағдайға негізделген","Жабық","Туғаннан берілетін","Адам меншік болатын"],
+[1,"Меритократия сыны қандай?","Сапалы білімге қолжетімділік бастапқыдан тең емес","Қабілет болмайды","Ақша маңызсыз","Мемлекет қатыспайды"],
+[1,"Функционализм бойынша теңсіздік не үшін қажет?","Маңызды қызметке мотивация үшін","Ол ресурс үшін күрес нәтижесі","Ол мәдени миф","Ол заң бұзу"],
+[1,"Тік мобильділік дегеніміз не?","Әлеуметтік сатымен жоғары не төмен қозғалу","Қала ауыстыру","Мамандық ауыстыру","Көлденең қозғалу"],
+[2,"Әлеуметтену қашан жүреді?","Өмір бойы","Тек балалықта","Тек мектепте","18 жасқа дейін"],
+[2,"Университетке түсу қай әлеуметтену?","Екіншілік","Бастапқы","Қайта","Жасырын"],
+[2,"Бастапқы әлеуметтену қашан жүреді?","Балалық шақта","Ересек кезде","Зейнеткерлікте","Жұмыста"],
+[2,"Кулидің үш кезеңі неден басталады?","Басқалар мені қалай көреді деп елестету","Өзіме баға беру","Мақтаныш сезімі","Нормаларды сіңіру"],
+[2,"Мидтің «I» («Мен») бөлігі қандай?","Спонтанды, шығармашылық","Қоғам талаптарын сіңірген","Нормативті","Рөлдік"],
+[2,"Ешкім көрмесе де қоқыс тастамау нені көрсетеді?","Жалпыланған басқаны бойға сіңіруді","Мәжбүрлеуді","Экспериментті","Стигманы"],
+[2,"Қайсысы әлеуметтену агенті емес?","Табиғи ландшафт","Отбасы","Мектеп","БАҚ"],
+[2,"Әлеуметтік бірегейлік дегеніміз не?","Топқа жататынын сезіну арқылы өзін анықтау","Жеке мінез","Есім","Дене сипаты"],
+[2,"Лайк пен пікірлер қай теорияның цифрлық түрі?","Кулидің «Айнадағы Мен»","Мидтің «Мен/Өзім»","Гофманның стигмасы","Вебердің легитимділігі"],
+[2,"Кеңейтілген отбасы дегеніміз не?","Бірнеше ұрпақ бірге тұрады","Ерлі-зайыптылар мен бала","Бір ата-ана","Баласыз жұп"],
+[2,"Толық емес отбасының себебі қайсы?","Ажырасу, жесірлік","Урбандалу","Неке жасының артуы","Ауылдан көшу"],
+[2,"Урбандалу отбасына қалай әсер етеді?","Кеңейтілген отбасын нуклеарлыққа айналдырады","Отбасын үлкейтеді","Әсер етпейді","Отбасын жояды"],
+[2,"Аралас отбасы дегеніміз не?","Қайта некеден бірінші некедегі балалар қосылады","Бір ата-ана","Нуклеарлы отбасы","Бірнеше ұрпақ бірге"],
+[2,"Отбасының әлеуметтендіру функциясы қандай?","Балаларды тәрбиелеп, нормаларды үйрету","Ұрпақ жалғастыру","Материалдық қамту","Махаббат пен қауіпсіздік беру"],
+[3,"Мәдениет туа біткен бе?","Жоқ, әлеуметтену арқылы үйретіледі","Иә","Генетикалық түрде беріледі","Тек элитада"],
+[3,"Мәдениеттің ең күрделі символ жүйесі қайсы?","Тіл","Түс","Ым-ишара","Киім"],
+[3,"Материалдық мәдениетке мысал қайсы?","Ғимарат","Дәстүр","Наным","Құндылық"],
+[3,"Мәдениеттің интегративтік қызметі қандай?","Қоғамды ортақ құндылықтармен біріктіреді","Ортаға бейімдейді","Ортақ тіл береді","Нормаларды үйретеді"],
+[3,"Контрмәдениет дегеніміз не?","Басым мәдениетке қайшы субмәдениет","Элиталық мәдениет","Халықтық мәдениет","Тіл жүйесі"],
+[3,"Экстремалды релятивизмнің қаупі қандай?","Адам құқығын бұзатын дәстүрді ақтау","Этноцентризм","Тіл жоғалуы","Секуляризация"],
+[3,"«Қасиетті» мен «зайырлы» ұғымдарын кім енгізді?","Дюркгейм","Вебер","Самнер","Сепир"],
+[3,"Дәннің психологиялық қолдау қызметі қандай?","Қиын сәтте жұбаныш пен мағына береді","Нормаларды бекітеді","Қоғамды біріктіреді","Дәстүрді сақтайды"],
+[3,"Сепир-Уорфтың жұмсақ нұсқасы не дейді?","Тіл ойлауға бейімдейді","Тіл ойлауды толық анықтайды","Тілдің маңызы жоқ","Ойлау тілсіз жүреді"],
+[3,"Білім беру қандай институт?","Отбасыдан кейінгі екінші маңызды әлеуметтендіру институты","Бірінші әлеуметтендіру институты","Саяси институт","Діни институт"],
+[3,"Сорокин білімді не деп атады?","Әлеуметтік лифт","Капитал","Рөл","Норма"],
+[3,"Оқушының сабақта кезекте тұруға үйренуі қай функция?","Жасырын","Анық","Саяси","Экономикалық"],
+[3,"Конфликт көзқарасы бойынша білім беру не істейді?","Үстем топтың артықшылығын сақтайды","Тек пайда әкеледі","Бәріне тең","Бейтарап"],
+[3,"Финляндия үлгісі трекингке қатысты қандай?","Ерте трекингтен бас тартады","Трекингті күшейтеді","Жеке мектеп ашады","Ақылы оқытады"],
+[3,"Білім теңсіздігінің себебіне қайсысы жатпайды?","Ауа райы","Отбасының табысы","Қала мен ауыл алшақтығы","Тілдік фактор"],
+[3,"АҚШ-та мектепті қаржыландыру көбіне қайдан келеді?","Жергілікті салықтан","Федералдық бюджеттен","Оқу ақысынан","Жеке қорлардан"],
+[4,"Интеграция кезеңінде бейімделу жүгі кімге түседі?","Балаға","Жүйеге","Мемлекетке","Мұғалімге"],
+[4,"Медициналық модель мүгедектікті қалай қарастырады?","Адамдағы ақау ретінде","Ортадағы кедергі ретінде","Мәдени құбылыс ретінде","Саяси мәселе ретінде"],
+[4,"Выготский бойынша екіншілік салдар қандай?","Әлеуметтік: оқшаулану, қарым-қатынастың шектелуі","Биологиялық ақау","Медициналық диагноз","Генетикалық ерекшелік"],
+[4,"Пандустың болмауы қандай кедергі?","Физикалық","Ақпараттық","Институционалды","Көзқарастық"],
+[4,"Брайль қарпінің болмауы қандай кедергі?","Ақпараттық","Физикалық","Көзқарастық","Институционалды"],
+[4,"Стереотиптер мен стигма қандай кедергі?","Көзқарастық","Физикалық","Ақпараттық","Институционалды"],
+[4,"Инклюзия кімге қатысты?","Ерекше білім қажеттілігі бар кез келген балаға","Тек мүгедектерге","Тек шетелдіктерге","Тек дарынды балаларға"],
+[4,"Universal Design-дағы «қауіпсіздік қоры» не дегенді білдіреді?","Қате әрекеттің зиянды салдарын азайту","Тең қолдану","Икемділік","Қарапайымдылық"],
+[4,"АҚШ-та әр балаға жасалатын жоспар қалай аталады?","IEP","PISA","UNESCO","IDEA-мектеп"],
+[4,"Конт ғылымдар сатысында әлеуметтануды қайда қояды?","Соңғы, ең күрделі орынға","Бірінші орынға","Екінші орынға","Үшінші орынға"],
+[4,"Зиммель үлкен қала тұрғынын қалай сипаттады?","«Немқұрайлы» (blasé) күй","Белсенді","Агрессивті","Бірегей"],
+[4,"Чикаго мектебі қаланы қалай түсіндірді?","Концентрлік аймақтар моделімен","Желі моделімен","Тәуекел моделімен","Органицизммен"],
+[4,"Эштің тәжірибесі нені зерттейді?","Конформизмді","Билікті","Стигманы","Мобильділікті"],
+[4,"Антропологиядан алынған әдіс қайсы?","Қатысушылық бақылау","Регрессия","Эксперимент","Анкеталау"],
+[4,"Цифрлық алшақтық қай бағытқа мысал?","Технология социологиясы","Экологиялық социология","Қала социологиясы","Экономикалық социология"],
+[5,"«Саясаттану» сөзі қай тілден шыққан?","Грек: polis және logos","Латын","Араб","Қытай"],
+[5,"Салыстырмалы саясаттану нені зерттейді?","Елдердің саяси жүйелерін салыстырады","Кеңістіктік факторларды","Жалпы заңдылықтарды","Нақты жағдайларды болжайды"],
+[5,"Жүйелік әдісті кім дамытты?","Д. Истон","М. Вебер","Р. Даль","Г. Моска"],
+[5,"Нормативтік функция қандай?","Саяси құндылықтар мен идеалдарды қалыптастырады","Даму бағытын болжайды","Объективті білім жинайды","Ұсыным береді"],
+[5,"Қайсысы саясаттанудың негізгі категориясы?","Саяси мәдениет","Эксперимент","Габитус","Валидтілік"],
+[5,"Платон «Мемлекет» еңбегінде кімді басшы етеді?","Философ-басшыны","Монархты","Халықты","Әскербасыны"],
+[5,"Аристотельдің «Саясат» еңбегінің маңызы қандай?","Алғашқы жүйелі ғылыми еңбек","Күш қолдануды негіздеді","Діни ілім","Қоғамдық шарт теориясы"],
+[5,"Конфуций бойынша билеуші қандай болу керек?","Халыққа үлгі болатын, адамгершілігі жоғары «әке»","Қатаң заңмен басқарушы","Құдайдан билік алған","Әскери көсем"],
+[5,"Легизм мектебінің өкілі кім?","Шан Ян","Конфуций","Лао-цзы","Мо-цзы"],
+[5,"Августиннің еңбегі қайсы?","«Құдай қаласы»","«Үкімдар»","«Левиафан»","«Саясат»"],
+[5,"Макиавелли қағидасы қандай?","Мақсат құралды ақтайды","Билік құдайдан","Қоғамдық келісім","Билікті бөлу"],
+[5,"Локк бойынша табиғи құқықтар қайсы?","Өмір, бостандық, меншік","Теңдік, билік, тәртіп","Білім, еңбек, дін","Заң, сот, салық"],
+[5,"Руссоның негізгі идеясы қандай?","Халық егемендігі","Левиафан","Билікті бөлу","Элиталар айналымы"],
+[5,"Токвиль қандай қауіпті атады?","Көпшілік тираниясы","Элита билігі","Тап күресі","Діни билік"],
+[5,"1872 жылы саясаттанудың алғашқы мектебі қай қалада ашылды?","Париж","Лондон","Берлин","Нью-Йорк"],
+[6,"Билік зат па, қатынас па?","Қатынас","Зат","Ақша","Заң"],
+[6,"Билік субъектісіне қайсысы жатады?","Мемлекет, партия, элита, көшбасшы","Қарапайым халық","Әлеуметтік топ","Бүкіл қоғам"],
+[6,"Фуко билікті қалай түсінді?","Барлық жерде бар, білімге байланысты","Тек мемлекетте","Ақшада","Күште"],
+[6,"Парсонс бойынша билік қандай?","Ақша сияқты ресурс-делдал","Мінез-құлық","Екі тарап қатынасы","Құдайдан берілген"],
+[6,"Лассуэлл бойынша билікке ұмтылыс не?","Ішкі сенімсіздікті өтеу тәсілі","Харизма","Заң талабы","Дәстүр"],
+[6,"Мәжбүрлеу негізі неге сүйенеді?","Жазалау мүмкіндігіне","Сыйақы беруге","Лауазымға","Білімге"],
+[6,"Марапаттау негізі неге сүйенеді?","Сыйақы беру мүмкіндігіне","Жазалауға","Білімге","Құрметке"],
+[6,"Референттік негіз неге сүйенеді?","Тұлғаға құрмет пен ұқсағысы келуге","Лауазымға","Білімге","Жазалауға"],
+[6,"Харизматикалық легитимділік қандай ойға сүйенеді?","«Ол ерекше адам»","«Әрқашан солай болған»","«Заң солай дейді»","«Сайлау өтті»"],
+[6,"Рационалды-құқықтық легитимділікте адамдар кімге бағынады?","Лауазымға","Тұлғаға","Дәстүрге","Күшке"],
+[6,"Ықпал дегеніміз не?","Мәжбүрлемей сендіру арқылы әсер ету","Міндетті шешім қабылдау","Қарсылықты басу","Ерікті құрмет"],
+[6,"Льюкстің үшінші өлшемі қандай?","Санаға ықпал ету","Шешім қабылдау","Күн тәртібін бақылау","Ашық қақтығыс"],
+[6,"Паноптиконды талдаған ғалым кім?","Фуко","Вебер","Даль","Льюкс"],
+[6,"Моска бойынша қоғам қалай бөлінеді?","Басқарушы және басқарылатын тапқа","Бір тапқа","Үш тапқа","Элитасыз"],
+[6,"Миллстің «билеуші элитасы» неден тұрады?","Саяси, әскери, корпоративтік басшылардан","Тек саясаткерлерден","Ғалымдардан","Дін басыларынан"],
+[6,"Шумпетер бойынша демократия қандай?","Элиталардың дауыс үшін бәсекесі","Халықтың тікелей басқаруы","Жалғыз элита билігі","Монархия"],
+[6,"Элитаны іріктеудің ашық жүйесі қалай аталады?","Антрепренерлік","Гильдиялық","Жабық","Дәстүрлі"],
+[6,"Көшбасшы мен бастықтың айырмасы қандай?","Көшбасшы ізбасарлардың ерікті қолдауына сүйенеді","Көшбасшы лауазымға сүйенеді","Айырмасы жоқ","Көшбасшы күшке сүйенеді"],
+[6,"«Ұлы адамдар» идеясы кімдікі?","Карлейль","Левин","Лассуэлл","Шумпетер"],
+[6,"«Болашақ» бағдарламасы қандай рөл атқарады?","Элитаның жаңару арнасы","Партия бағдарламасы","Сот жүйесі","Банк жобасы"],
+[7,"Ел мен мемлекеттің айырмасы қандай?","Ел: аумақ пен халық; мемлекет: оны басқаратын ұйым","Айырмасы жоқ","Ел — үкімет","Мемлекет — халық"],
+[7,"Егемендік дегеніміз не?","Ішкі істерде үстемдік, сыртқы саясатта тәуелсіздік","Заң қабылдау","Салық жинау","Армия ұстау"],
+[7,"Теологиялық теория не дейді?","Мемлекет Құдай еркімен құрылған","Мемлекет — үлкейген отбасы","Мемлекет — келісім нәтижесі","Мемлекет — үстем тап құралы"],
+[7,"Патриархалдық теорияны кім ұсынды?","Аристотель","Аквинский","Гоббс","Маркс"],
+[7,"Таптық теория мемлекетті қалай түсіндіреді?","Үстем таптың құралы ретінде","Келісім нәтижесі ретінде","Құдай құрылымы ретінде","Үлкен отбасы ретінде"],
+[7,"Қайсысы мемлекеттің сыртқы функциясы?","Қорғаныс, дипломатия","Әлеуметтік қорғау","Нарықты реттеу","Құқық қорғау"],
+[7,"«Түнгі күзетші» мемлекет не істейді?","Тек тәртіп пен қорғанысты қамтамасыз етеді","Әлеуметтік жауапкершілік алады","Бәрін бақылайды","Федерация құрады"],
+[7,"Конституциялық монархияда билік кімде?","Парламент пен үкіметте","Монархта","Президентте","Дін басыларында"],
+[7,"Парламенттік республикада үкіметті кім жасақтайды?","Парламент","Президент","Монарх","Халық тікелей"],
+[7,"Президенттік республикаға мысал қайсы?","АҚШ","Германия","Италия","Жапония"],
+[7,"Федерацияға мысал қайсы?","АҚШ, Германия","Қазақстан","Жапония","Франция"],
+[7,"Унитарлы мемлекет қандай?","Бір конституция, бір заң жүйесі, бір парламент","Субъектілердің өз конституциясы бар","Тәуелсіз мемлекеттер одағы","Штаттар одағы"],
+[7,"ҚР Конституциясының 1-бабы Қазақстанды қалай анықтайды?","Демократиялық, зайырлы, құқықтық, әлеуметтік мемлекет","Монархия","Федерация","Теократия"],
+[7,"Әлеуметтік мемлекет не істейді?","Теңсіздікті азайтуға тырысады","Тек қорғанысты қамтамасыз етеді","Нарықты толық бақылайды","Салық жинамайды"],
+[7,"Патнэм бойынша әлеуметтік капитал не?","Сенім мен бірлесіп әрекет ету дағдысы","Ақша","Билік","Мүлік"],
+[7,"Токвиль бойынша ерікті бірлестіктер не?","Демократия мектебі","Билік құралы","Таптық құрылым","Күш монополиясы"],
+[7,"Алмонд бойынша саяси жүйенің функциясы қайсы?","Мүдделерді білдіру және біріктіру","Заң бұзу","Күш қолдану","Өндіріс"],
+[7,"Тоталитарлық режимге қайсысы мысал?","Солтүстік Корея","Швеция","Жапония","Канада"],
+[7,"Тоталитарлық режим белгілерін кім берді?","Фридрих, Бжезинский","Алмонд","Истон","Даль"],
+[7,"Саяси режим қандай сұраққа жауап береді?","Билік қалай жұмыс істейді","Билік қалай ұйымдастырылған","Билікті кім құрды","Билік қашан пайда болды"],
+[7,"Алмонд бойынша англо-американдық жүйенің белгісі қандай?","Тұрақты біртекті мәдениет, плюрализм","Аралас мәдениет","Бір идеология","Тұрақсыздық"],
+[8,"Сайлау мен референдум айырмасы қандай?","Сайлауда адамды немесе партияны таңдайды, референдумда нақты мәселеге «иә» немесе «жоқ» дейді","Сайлауда мәселе бойынша «иә»/«жоқ» шешіледі, референдумда кандидат таңдалады","Екеуі бір ұғым, тек өтетін мерзімі әртүрлі","Сайлау тек жергілікті, референдум тек республикалық деңгейде өтеді"],
+[8,"15 наурыз 2026 ж. өткен дауыс беру қандай болды?","Референдум: жаңа Конституцияны қабылдау","Құрылтай депутаттарын сайлау","Президент сайлауы","Мәслихат депутаттарын сайлау"],
+[8,"23 тамыз 2026 ж. не өтті?","Құрылтай депутаттарын сайлау","Конституциялық референдум","Президентті мерзімінен бұрын сайлау","Мәслихаттарды таратуға референдум"],
+[8,"Brexit (2016) қандай дауыс беру түрі?","Референдум: халық бір мәселе бойынша шешті","Парламент сайлауы","Президент сайлауы","Партия ішіндегі праймериз"],
+[8,"2026 ж. Құрылтайға «Ауыл» партиясының өтуі сайлаудың қай функциясына мысал?","Өкілдік: ауыл тұрғындарының мүддесі билікте көрінеді","Легитимдік: билікті мойындау","Бейбіт ауысым: билікті қантөгіссіз беру","Бақылау: нашар депутаттың сайланбауы"],
+[8,"Жеңілген партияның билікті жеңген партияға бейбіт тапсыруы сайлаудың қай функциясы?","Бейбіт ауысым","Өкілдік","Қатысу","Легитимдік"],
+[8,"Демократиялық сайлаудың «жасырын» қағидаты не үшін керек?","Сайлаушыны қысымнан қорғау үшін","Әр адамның дауысын тең санау үшін","Сайлаушыны өзі дауыс беруге міндеттеу үшін","Сайлауды белгілі мерзім сайын өткізу үшін"],
+[8,"АҚШ президентін сайлау «тікелей» қағидатына қатысты қалай сипатталды?","Сайлаушылар алқасы арқылы жанама","Халық тікелей дауыс береді","Конгресс таңдайды","Референдум арқылы бекітіледі"],
+[8,"Мажоритарлық жүйенің басты кемшілігі қайсы?","Жеңілгендерге берілген дауыстар «күйіп кетеді»","Депутат партияға тәуелді болады","Есептеу өте күрделі","Кіші партиялар көп өтеді"],
+[8,"Пропорционалдық жүйеде сайлаушы кімге дауыс береді?","Партия тізіміне","Округтегі нақты кандидатқа","Екі дауыс: адамға да, партияға да","Сайлаушылар алқасына"],
+[8,"Пропорционалдық жүйе қолданылатын елдер қатарына қайсысы жатады?","Нидерланды, Израиль, Испания","Ұлыбритания, АҚШ","Ұлыбритания, Франция (екі тур)","Тек аралас жүйесі бар елдер"],
+[8,"Партияны кәсіподақтан ажырататын басты белгі қайсы?","Билікке ұмтылу және сайлауға қатысу","Ұйымның болуы және жарғысы","Ортақ идеология","Мүшелік жарна төлеу"],
+[8,"Дюверже бойынша кадрлық партияның белгісі қандай?","Мүшесі аз, кәсіби саясаткерлер, сайлау кезінде белсенді","Мүшесі көп, жарна жинайды, тұрақты құрылымы бар","Жүйені түбегейлі өзгертуге ұмтылады","Тек билеуші партия болады"],
+[8,"«Оң» және «сол» терминдері қайдан шыққан?","1789 ж. Франциядағы Ұлттық жиналыстағы орындардан","Ағылшын парламентіндегі лордтар палатасынан","АҚШ Конгресіндегі комитеттерден","Ресей Мемлекеттік Думасынан"],
+[8,"Қазақтың алғашқы ұлттық партиясы қай?","«Алаш», 1917 ж.","Демократиялық партия, 1828 ж.","ЖСДП, 1991 ж.","«Ауыл», 2026 ж."],
+[8,"Партия — мемлекеттік орган деген пікір неге қате?","Партия — азаматтардың ерікті ұйымы, саяси жүйенің элементі","Партия әрқашан үкіметке бағынады","Тек билеуші партия мемлекеттік органға жатады","Партия — сот жүйесінің бір бөлігі"],
+[8,"«Партиялардың 3 түрі: демократиялық, авторитарлық, тоталитарлық» дейтін тұжырым неге қате?","Бұл — саяси режимдердің түрлері, партия түрлері емес","Партиялар түрі одан да көп","Тоталитарлық партия болмайды","Бұл түрлер тек Еуропада кездеседі"],
+[9,"Қақтығыстың төрт элементіне қайсысы кірмейді?","Қорытынды келісім","Субъектілер","Объект","Инцидент"],
+[9,"Қақтығыстағы «инцидент» дегеніміз не?","Жасырын қайшылықты ашық текетіреске айналдыратын «ұшқын»","Мүдделердің қайшылығы","Қақтығысқа қатысушылар","Тараптар бөлісе алмайтын ресурс"],
+[9,"Козер қақтығысты неге теңеді?","«Бу шығаратын қақпаққа»","Қоғамның «ауруына»","Тарихтың «қозғаушы күшіне»","Жүйенің «тепе-теңдігіне»"],
+[9,"Дарендорф бойынша қақтығыстың басты себебі не?","Билікті бөлудегі теңсіздік","Таптардың меншікке қатынасы","Мәдени құндылықтар айырмасы","Табыс деңгейінің әртүрлілігі"],
+[9,"Парсонс бастаған функционалистер қақтығысты қалай бағалады?","Жүйенің «ауруы», тепе-теңдіктің бұзылуы","Қоғамды жаңартатын күш","Шиеленісті азайтатын қақпақ","Тарихтың қозғаушы күші"],
+[9,"Кариб дағдарысы (1962) қақтығыстың қай түріне мысал?","Халықаралық (мемлекетаралық)","Ішкі саяси","Тік қақтығыс","Құндылықтар қақтығысы"],
+[9,"Наразылық шерулері қақтығыстың қай түріне жатады?","Тік: билік пен халық арасындағы","Көлденең: элиталар арасындағы","Халықаралық","Мұздатылған"],
+[9,"Саяси дағдарыстың ең терең түрі қайсы?","Легитимдік дағдарысы","Үкімет дағдарысы","Парламент дағдарысы","Конституциялық дағдарыс"],
+[9,"Қақтығыс пен дағдарыстың айырмасы қандай?","Қақтығыс — субъектілер текетіресі, дағдарыс — жүйенің күйі","Қақтығыс — жүйенің күйі, дағдарыс — тараптар текетіресі","Қақтығыс әрдайым зорлықпен, дағдарыс зорлықсыз өтеді","Айырмасы жоқ, екеуі синоним"],
+[9,"Вестфаль жүйесі (1648) нені бекітті?","Мемлекеттік егемендік қағидатын","Әлемдік үкіметтің құрылуын","Екіполярлы тәртіпті","БҰҰ жарғысын"],
+[9,"Greenpeace және Amnesty International қандай субъектілер?","Үкіметтік емес халықаралық ұйымдар","Үкіметаралық ұйымдар","Трансұлттық корпорациялар","Мемлекеттік органдар"],
+[9,"Реализм өкілдері кімдер?","Г. Моргентау, К. Уолтц","И. Кант, Р. Кохейн","А. Вендт","Дж. Най, К. Маркс"],
+[9,"Либерализм халықаралық қатынастарда нені ойлайды?","Сауда мен халықаралық ұйымдар соғысты азайтады","Басты нәрсе — күш және күштер тепе-теңдігі","Саясатты идеялар мен сәйкестік қалыптастырады","Мемлекеттер анархияда үнемі қақтығысады"],
+[9,"Екіполярлы әлемдік тәртіп қай жылдарды қамтиды?","1945–1991: АҚШ пен КСРО","1991–2000: АҚШ жалғыз","1648–1945: Еуропа державалары","2000 жылдан бастап: көпполярлы"],
+[9,"Мәлала Юсуфзай мысалы нені көрсетті?","Бір адам әлемдік күн тәртібіне ықпал ете алады","ТНК мемлекеттен күшті","Мемлекет жалғыз субъект","Террористік ұйымдар күшті"],
+[10,"«Cultura» сөзінің бастапқы мағынасы қандай?","Жерді өңдеу, баптау","Жанды тәрбиелеу","Қала өмірі","Белгі, таңба"],
+[10,"Тайлордың «Алғашқы мәдениет» (1871) кітабының басты идеясы?","Мәдениетті адам қоғамда үйренеді, туа бітпейді","Мәдениет — тек өнер туындылары","Мәдениет — тек элита қызметі","Мәдениет табиғатпен бірдей"],
+[10,"Кребер мен Клакхон 1952 ж. нешеден астам мәдениет анықтамасын жинады?","160-тан астам","50-ден астам","1000-нан астам","20-ға жуық"],
+[10,"«Мәдениет морфологиясы» терминін ғылымға кім енгізді?","Л. Фробениус","О. Шпенглер","А. Тойнби","Н. Данилевский"],
+[10,"«Үлкенді құрметтеу» және «үлкен кісі кіргенде орнынан тұру» қалай жіктеледі?","Құндылық және норма","Норма және құндылық","Рәсім және символ","Тіл және белгі"],
+[10,"Киіз үйдің дөңгелек пішіні нені білдіреді?","Әлем моделін: шаңырақ — күн, аспан","Жылу сақтау үшін таңдалған техникалық шешім","Руластар арасындағы бөліністі","Үйдің жылжымалылығын"],
+[10,"Қазақ мәдениетіндегі рухани мәдениетке мысал қайсы?","Жеті ата дәстүрі, бата беру","Сәукеле, тұскиіз","Домбыра","Ер-тұрман"],
+[10,"«Семиотика» сөзінің грек түбірі нені білдіреді?","Белгі, таңба","Сөз, ілім","Пішін, форма","Мағына, ойлау"],
+[10,"Соссюр бойынша белгі неден тұрады?","Таңбалаушы (форма) және таңбаланушы (мағына)","Икона мен индекс","Символ мен код","Сөз бен зат"],
+[10,"Пирс бойынша түтін — оттың белгісі қай түр?","Индекс","Икона","Символ","Код"],
+[10,"Фотосурет, карта, портрет Пирс жіктемесінде қай белгі?","Икона: ұқсастыққа негізделген","Индекс: себеп-салдарға негізделген","Символ: келісімге негізделген","Код: мәдениетке тән"],
+[10,"Қайсысы символға мысал?","Шаңырақ, ту, елтаңба","Түтін, із","Портрет, карта","Бұлт жаңбыр белгісі ретінде"],
+[10,"Лотман бойынша «семиосфера» дегеніміз не?","Мәдениет өмір сүретін белгілер кеңістігі","Тек жазба мәтіндер жиынтығы","Тілдің дыбыстық жүйесі","Қоғамның саяси құрылымы"],
+[10,"Бас изеу болгар дәстүрінде нені білдіреді?","«Жоқ»","«Иә»","«Білмеймін»","Сәлемдесу"],
+[10,"Мәдени код дегеніміз не?","Бір мәдениет өкілдері ғана толық «оқи» алатын мағыналар жүйесі","Адамның гендік коды","Мемлекеттік құжаттар жиынтығы","Тілдің грамматикасы"],
+[11,"Номадизмді «шаруашылық-мәдени тип» деп кім енгізген ұғымға жатқызады?","М. Левин, Н. Чебоксаров, 1955","А. Хазанов, 1984","Н. Масанов, 1995","Э. Тайлор, 1871"],
+[11,"Хазанов бойынша номадизмнің белгісіне қайсысы жатпайды?","Тұрақты қала құрылысы","Жайылымдық мал шаруашылығы","Мерзімді көш","Жалпы көш"],
+[11,"Көктеу дегеніміз не?","Көктемгі қоныс: мал төлдейді","Жазғы қоныс","Күзгі қоныс","Қысқы қоныс"],
+[11,"Қыстау қандай қоныс?","Желден қорғалған, көбіне тұрақты қора-жайлы қысқы қоныс","Жазғы тау жайлауы","Көктемгі төл қонысы","Күзгі сауда қонысы"],
+[11,"Қойдың пірі кім?","Шопан ата","Қамбар ата","Зеңгі баба","Ойсыл қара"],
+[11,"Қамбар ата қай малдың пірі?","Жылқының","Сиырдың","Түйенің","Қойдың"],
+[11,"Хазанов көшпелі қоғамды қалай сипаттады?","Отырықшы әлеммен алмасусыз өмір сүре алмаған, «тұйық» емес","Толық өзін-өзі қамтамасыз ететін тұйық жүйе","Отырықшы мәдениетке қарсы тұрған жүйе","Егіншілікке негізделген қоғам"],
+[11,"Ботай мәдениеті неге маңызды?","Жылқыны қолға үйретудің ең ерте іздерінің бірі","Алғашқы қала құрылысы","Руникалық жазудың пайда болуы","Алғашқы мемлекет құрылуы"],
+[11,"Кереге киіз үйдің қай бөлігі?","Жиналмалы тор қабырға","Күмбез тұтқасы","Жоғарғы дөңгелек бөлік","Есік жабуы"],
+[11,"Шаңырақ нені білдіреді?","Аспан, күн, әулет пен ұрпақ жалғастығы","Үйдің қорғаны мен іргесі","Тек түтін шығатын тесік","Үйдің есігі"],
+[11,"Томирис қайсы патшаны жеңді?","Парсы патшасы Кирді","Македониялық Александрды","Дарийді","Атилланы"],
+[11,"Есік қорғанынан «Алтын адам» қашан табылды?","1969 ж., К. Ақышев","1999 ж., Аралтөбе","2003 ж., Шілікті","2018 ж., Елеке сазы"],
+[11,"Қазақ халқының қалыптасуына негіз болған этникалық тамырлар?","Сақ, ғұн, үйсін, қаңлы, қыпшақ","Қарлұқ, оғыз, түргеш","Скиф, сармат, алан","Қарахан, салжұқ, хорезмшах"],
+[11,"Көк түріктер қағанаты қай жылдары болды?","552–744 жж.","VIII–XIII ғғ.","Б.з.б. VII–III ғғ.","1219–1221 жж."],
+[11,"«Аң стилі» дегеніміз не?","Жануарлар бейнесін стильдендіріп салатын көркемдік дәстүр","Аң аулау тәсілі","Мал шаруашылығының бір түрі","Киіз үйдің сәнді түрі"],
+[12,"751 ж. Талас шайқасының мәдени салдары қандай?","Қағаз жасау техникасы Самарқандқа келді","Монғол шапқыншылығы басталды","Қарахан мемлекеті құрылды","Отырар қираған"],
+[12,"Саманидтердің басты мәдени орталығы қай қала?","Бұхара","Баласағұн","Самарқанд","Герат"],
+[12,"1219–1221 жж. Шыңғыс хан шапқыншылығының салдары?","Отырар, Бұхара, Үргеніш қиратылып, мәдени үзіліс болды","Самарқанд «Темір ренессансының» орталығы болды","Медреселер жүйесі қалыптасты","Қарахандар мемлекеті құрылды"],
+[12,"Мецтің «Die Renaissance des Islams» еңбегі нені салыстырды?","X ғ. мұсылман қалаларындағы зайырлы ғылымды Еуропа Ренессансымен","Орталық Азия мен Қытайды","Көшпелілер мен отырықшыларды","Ислам мен христиан дінін"],
+[12,"Старрдың «Lost Enlightenment» кітабына сай өрлеу ошағы қайда?","Орталық Азияда (Хорасан, Мауараннахр)","Бағдатта ғана","Андалусияда","Мысырда"],
+[12,"«Даналық үйі» кімнің тұсында жұмыс істеді?","Аббасид халифасы әл-Мамун","Саманид әмірі","Қарахан ханы","Темір"],
+[12,"«Алгоритм» сөзі кімнің есімінен шыққан?","Әл-Хорезми","Әл-Бируни","Ибн Сина","Әл-Фараби"],
+[12,"Әл-Бируниді салыстырмалы мәдениеттанудың алғашқы үлгісі деуге не негіз?","«Үндістан» (1030) еңбегі","«Алгебра» трактаты","«Канон» энциклопедиясы","«Шипа кітабы»"],
+[12,"Әл-Фараби «Екінші ұстаз» атанды, себебі?","Аристотельден кейінгі ұстаз ретінде","Әл-Мамуннан кейінгі ұстаз ретінде","Ибн Синаға ұстаз болғандықтан","Тек музыка теоретигі болғандықтан"],
+[12,"Фараби бойынша «қайырымды қала» қандай қала?","Тұрғындар бақытқа жету үшін өзара көмектеседі","Байлық басты мақсат","Билік пен бағыну басым","Әркім өз қалауымен өмір сүреді"],
+[12,"Фарабидің «билікқұмар қаласының» бүгінгі баламасы?","Авторитарлық жүйе","Демократия","Тұтыну қоғамы","Күнкөріс экономикасы"],
+[12,"«Құтадғу біліг» қашан және кімнің қаламынан шықты?","Жүсіп Баласағұн, 1069–1070","Махмұд Қашқари, 1072–1077","Ахмед Ясауи, XII ғ.","Бабыр, XVI ғ."],
+[12,"«Құтадғу білігте» Өгдүлміш нені білдіреді?","Ақыл-парасатты","Әділетті","Бақ-дәулетті","Қанағатты"],
+[12,"«Диуани лұғат ат-түрік» қандай еңбек?","Араб тілінде түсіндірілген түркі тілінің сөздігі","Түркі тіліндегі діни дастан","Мемлекет басқару трактаты","Дәрігерлік энциклопедия"],
+[12,"«Диуани лұғат ат-түріктің» жалғыз көшірмесі қашан табылды?","1914 ж. Стамбулда","1266 ж. Бағдатта","1930 ж. Қашғарда","2008 ж. Алматыда"],
+[12,"Codex Cumanicus (1303) қай тілдік кезеңге жатады?","Қыпшақ тіліне","Хақанияға","Шағатайға","Көне түркіге"],
+[12,"ЮНЕСКО 2008 жылды кімнің жылы деп жариялады?","Махмұд Қашқари","Жүсіп Баласағұн","Әл-Фараби","Ибн Сина"],
+[13,"Қазақ хандығы қай жылы құрылды?","1465/66 ж., Керей мен Жәнібек","1511 ж., Қасым хан","1680 ж., Тәуке хан","1723 ж., Жоңғар шапқыншылығы"],
+[13,"Ф. Бартың этнос түсінігі қандай?","Этносты «біз» бен «олар» арасындағы шекара сақтайды","Этнос — қаны ортақ ежелгі қауымдастық","Этнос негізінде мифтер мен символдар жатыр","Этносты мемлекет жасайды"],
+[13,"Э. Смиттің этно-символдық тәсілі нені негізге алады?","Мифтер, жады, символдар (шежіре, Алаша хан аңызы)","Шекара мен «біз-олар» бөлінісі","Ортақ қан мен тек","Тек саяси институттар"],
+[13,"Редфилд бойынша «кіші дәстүр» дегеніміз не?","Халықтық наным-сенім","Кітаби ислам","Жазбаша құқық","Қала мәдениеті"],
+[13,"Ясауи кесенесі маңы неге «жады орны» саналады?","Хандар, билер мен батырлар жерленген","Қазақ хандығының бірінші астанасы болған","Бірінші медресе ашылған","Бірінші кітапхана салынған"],
+[13,"Шежіре қандай қызмет атқарады?","Ауызша генеалогия: жады мен әлеуметтік құрылымды байланыстырады","Тек сот хаттамасы","Мемлекеттік салық тізімі","Әскери қолбасшылар тізімі"],
+[13,"Жеті атаға дейін неке қиылмауы қалай аталады?","Экзогамия","Эндогамия","Полигамия","Матрилокалдылық"],
+[13,"«Жеті жарғы» кімнің тұсында қабылданды?","Тәуке хан, XVII ғ. соңы","Қасым хан, XVI ғ. басы","Есім хан, XVII ғ. басы","Абылай хан, XVIII ғ."],
+[13,"«Қасқа жол» қандай құжат?","Әдет-ғұрып құқығының алғашқы жүйеленуі","Ресей отарлық заңы","Хандық жарлықтар жинағы емес, діни жинақ","Жоңғар заңы"],
+[13,"Қазақ құқығында «құн» нені көздейді?","Кекті тоқтатып, бітімге келтіру","Қылмыскерді қатаң жазалау","Мүлікті тәркілеу","Әскери міндет атқару"],
+[13,"Билердің құқықтық мәдениеттегі басты мақсаты не?","Дауды жеңу емес, бітім жасау","Қылмыскерді жазалау","Хан еркін орындау","Мүлікті бөлісу"],
+[13,"Ұлы билер қатарына кім жатады?","Төле, Қазыбек, Әйтеке","Абылай, Кенесары, Әбілқайыр","Асан қайғы, Бұқар, Үмбетей","Құрманғазы, Дина, Тәттімбет"],
+[13,"Асан қайғы қандай жырау және не іздеді?","Жәнібек ханның жырауы, «Жерұйықты» іздеді","Абылайдың жырауы, жау жеңуді","Кенесарының жырауы, тәуелсіздікті","Тәукенің жырауы, заңды"],
+[13,"«Елім-ай» әні қандай оқиғамен байланысты?","Ақтабан шұбырынды, Алқакөл сұлама","Аңырақай шайқасы","Кенесары көтерілісі","Исатай-Махамбет көтерілісі"],
+[13,"Махамбет Өтемісұлы қайда және кіммен көтеріліс жасады?","Бөкей ордасында, Исатай Тайманұлымен бірге","Арқада, Кенесарымен бірге","Жетісуда, Абылаймен бірге","Сыр бойында, Тәукемен бірге"],
+[13,"«Зар заман» терминін кім енгізді?","М. Әуезов","Абай","Ш. Уәлиханов","Ы. Алтынсарин"],
+[13,"Алғашқы жеке кітабы басылған (1880, «Өсиетнама») қазақ ақыны кім?","Дулат Бабатайұлы","Шортанбай Қанайұлы","Мұрат Мөңкеұлы","Махамбет Өтемісұлы"],
+[13,"Тәттімбет қандай күй мектебінің өкілі?","Шертпе күй (Арқа)","Төкпе күй (Батыс)","Төкпе күй (Бөкей ордасы)","Ән мектебі (Арқа)"],
+[14,"Маклюэннің «жаһандық ауыл» идеясы нені білдіреді?","Электрондық медиа әлемді бір ауылға айналдырады","Жаһандану қақтығыс тудырады","Билік желіге шоғырланады","Әлеуметтік байланыстар орыннан ажырайды"],
+[14,"Кастельс жаһандануды қалай атады?","«Желілік қоғам»","«Жаһандық ауыл»","«Өркениеттер қақтығысы»","«Тәуекел қоғамы»"],
+[14,"Хантингтон тезисінің сыны қандай?","Өркениеттер тұйық блок емес, байланыс қақтығыстан жиі","Мәдениеттер қақтығыспайды","Тек экономика маңызды","Өркениет ұғымы жоқ"],
+[14,"Аппадураидің бес ағыны қайсы?","Этно, медиа, техно, қаржы, идея","Сауда, саяси, әскери, діни, мәдени","Экономика, құқық, тіл, білім, дін","Жер, су, ауа, от, мал"],
+[14,"«Болашақ» бағдарламасы (1993) Аппадураи бойынша қай ағынға жатады?","Этно-ағын","Медиа-ағын","Қаржы ағыны","Идея ағыны"],
+[14,"Ритцердің «макдональдизациясы» қай сценарийге жатады?","Біркелкілену","Полярлану","Гибридтену","Интеграция"],
+[14,"Барбердің «Жиһад пен МакӘлем» тұжырымы нені көрсетеді?","Жаһандық тұтынуға жауап ретінде тұйық бірегейліктің күшеюін","Мәдениеттердің араласуын","Тіл мен жазудың стандарттануын","Электрондық медианың таралуын"],
+[14,"Робертсонның «глокализациясы» не?","Жаһандық пен жергіліктінің үйлесуі","Жергілікті мәдениеттің жоғалуы","Батыс мәдениетінің таралуы","Радикал бірегейлік"],
+[14,"Халал мәзірі бар халықаралық фаст-фуд — қандай құбылыс?","Глокализация","Макдональдизация","Сепарация","Маргинализация"],
+[14,"Берри бойынша интеграция стратегиясы қандай?","Өз мәдениетін сақтап, басқалармен байланыс жасау","Өз мәдениетін тастап, басқаға сіңу","Тұйықталу, оқшаулану","Екі мәдениеттен де алшақтау"],
+[14,"Ассимиляция қалай сипатталады?","Өз мәдениетін сақтамау, басқалармен байланысты сақтау","Өз мәдениетін сақтау, байланыс жасамау","Екеуін де сақтау","Екеуін де сақтамау"],
+[14,"Маргинализация қандай жағдай?","Екі мәдениеттен де алшақтау, бірегейлік дағдарысы","Өз мәдениетін сақтап, ашық болу","Бір мәдениетке толық сіңу","Тұйықталып оқшаулану"],
+[14,"Мәдени саясаттың «сәулетші» моделі қай елде көрсетілген?","Франция","АҚШ","Ұлыбритания","КСРО"],
+[14,"«Қол ұзындығы» қағидаты қай модельде және қай елде?","Меценат, Ұлыбритания","Көмекші, АҚШ","Сәулетші, Франция","Инженер, КСРО"],
+[14,"«Мәдени мұра» бағдарламасы қай жылы басталды?","2004","2013","2017","2018"],
+[14,"«Рухани жаңғыру» бағдарламасы қай жылы жарияланды?","2017","2004","2018","2013"],
+[14,"«Ұлы даланың жеті қырына» не жатады?","Атқа міну мәдениеті, Алтын адам, Алма мен қызғалдақтың отаны","Номадизм, Номадтар, Жібек, Көш","Аң стилі, Құрылтай, Жеті жарғы, Күй","Қазына, Тіл, Жер, Ел, Тәуелсіздік"],
+[14,"2019 ж. Тарихи-мәдени мұра туралы Заң бойынша ескерткіштің қорғау аймағында не шектеледі?","Құрылыс пен жер пайдалану","Туристерді қабылдау","Фотоға түсіру","Қайта жөндеу жұмыстары толық"],
+[14,"«100 жаңа есім» және «Туған жер» қай бағдарламаның жобалары?","«Рухани жаңғыру»","«Мәдени мұра»","«Халық тарих толқынында»","«Ұлы даланың жеті қыры»"]
+];
+// [топ, термин, анықтама]
+const F=[
+[0,"Әлеуметтану","Қоғамды тұтас жүйе ретінде, оның қызмет ету және даму заңдылықтарын зерттейтін ғылым"],
+[0,"Макро / микро деңгей","Макро: қоғам мен ірі құрылымдар. Микро: адамдардың күнделікті өзара әрекеттесуі"],
+[0,"Функционализм","Қоғам ағзаға ұқсайды, институттар тұрақтылық үшін қызмет атқарады (Дюркгейм, Парсонс)"],
+[0,"Конфликт теориясы","Қоғам мүдделері қайшы топтардан тұрады, олар ресурс, билік, мәртебе үшін күреседі (Маркс, Вебер)"],
+[0,"Символдық интеракционизм","Қоғам күнделікті өзара әрекет пен символдар арқылы құрылады (Мид, Блумер)"],
+[1,"Репрезентативтілік","Іріктеменің бас жиынтық құрылымын дәл көрсетуі"],
+[1,"Сенімділік","Қайта өлшегенде нәтиженің тұрақтылығы"],
+[1,"Валидтілік","Құрал дәл өлшеуі тиіс нәрсені өлшеуі. Сенімділіксіз валидтілік болмайды"],
+[1,"Ақпараттандырылған келісім","Қатысушы мақсатты түсініп, ерікті түрде келіседі"],
+[1,"Әлеуметтік мәртебе / рөл","Мәртебе: қоғамдағы орын (туа біткен / қол жеткізілген). Рөл: күтілетін мінез-құлық"],
+[1,"Стратификация","Әлеуметтік қабаттардың тік құрылым бойынша орналасуы"],
+[1,"Меритократия","Орын шығу тегіне емес, қабілет пен күш-жігерге қарай анықталуы тиіс деген идея"],
+[1,"Абсолюттік / салыстырмалы кедейлік","Табыс күнкөріс минимумынан төмен / орташа деңгейден айтарлықтай төмен"],
+[1,"Әлеуметтік капитал (Бурдьё)","Пайдалы байланыстар, таныстықтар, қауымдастықтарға мүшелік"],
+[2,"Әлеуметтену","Адамның нормалар мен құндылықтарды меңгеріп, қоғам мүшесіне айналу процесі, өмір бойы жүреді"],
+[2,"Бастапқы / екіншілік әлеуметтену","Балалықта, отбасында / ересек өмірде, мектеп, жұмыс ұжымы арқылы"],
+[2,"«Айнадағы Мен» (Кули)","Өзін-өзі бағалау басқалардың мені қалай қабылдайтынын елестету арқылы қалыптасады"],
+[2,"I және Me (Мид)","I: спонтанды бөлік. Me: әлеуметтенген бөлік. «Жалпыланған басқа»: бүкіл қоғамның көзқарасы"],
+[2,"Отбасы функциялары","Репродуктивтік, әлеуметтендіру, экономикалық, эмоционалдық қолдау"],
+[3,"Мәдени релятивизм","Әр мәдениетті өз контексінде түсіну"],
+[3,"Этноцентризм","Өз мәдениетін норма деп санау (У. Самнер)"],
+[3,"Анық / жасырын функция (Мертон)","Анық: ресми мақсаттар. Жасырын: көзделмеген нақты нәтижелер"],
+[3,"Габитус (Бурдьё)","Отбасынан сіңірілген ойлау мен әрекет ету тәсілі"],
+[3,"Трекинг","Оқушыларды қабілетіне қарай бөлу. Сын: «төмен күту» эффектісі"],
+[4,"Инклюзивті білім беру","Барлық баланың тең жағдайда бірге білім алуы"],
+[4,"Сегрегация → интеграция → инклюзия","Бөлек оқыту → балаға жүк → жүйе баласына бейімделеді"],
+[4,"Стигма (Гофман)","«Қалыптыдан» ауытқыған адамға таңылатын теріс әлеуметтік белгі"],
+[4,"Әлеуметтік модель","Мүгедетушілікті бейімделмеген орта тудырады"],
+[4,"Бек, Кастельс","Бек: тәуекел қоғамы. Кастельс: желі қоғамы"],
+[5,"Саяси билік","Бір субъектінің екіншісіне өз еркін жүргізу қабілеті мен мүмкіндігі"],
+[5,"Саясаттану әдістері","Институционалдық, салыстырмалы, жүйелік (Истон), бихевиористік"],
+[5,"Саясаттану функциялары","Гносеологиялық, методологиялық, нормативтік, болжамдық, практикалық"],
+[5,"Қоғамдық келісім","Гоббс (Левиафан), Локк (табиғи құқықтар), Руссо (халық егемендігі)"],
+[6,"Легитимділік","Биліктің заңды әрі әділ деп мойындалуы: дәстүрлі, харизматикалық, рационалды-құқықтық"],
+[6,"Френч пен Рейвен","Билік негіздері: мәжбүрлеу, марапаттау, заңды, сарапшылық, референттік"],
+[6,"Льюкс","Биліктің үш өлшемі: шешім қабылдау, күн тәртібін бақылау, санаға ықпал ету"],
+[6,"Саяси элита","Билікке қатысып, маңызды шешімдер қабылдайтын шағын ұйымдасқан топ"],
+[6,"Элитаны іріктеу","Гильдиялық (жабық) пен антрепренерлік (ашық) жүйе"],
+[7,"Мемлекет белгілері","Аумақ, халық, жария билік, егемендік, заң мен салық"],
+[7,"Басқару нысаны","Абсолюттік / конституциялық монархия, президенттік / парламенттік / аралас республика"],
+[7,"Унитарлы / федерация / конфедерация","Бір конституция / субъектілердің өз конституциясы / егемендіктері сақталатын одақ"],
+[7,"Саяси жүйе (Истон)","Кіріс: талаптар мен қолдау. Шығыс: шешімдер. Кері байланыс"],
+[7,"Саяси режим","Билікті жүзеге асыру әдістері: тоталитарлық, авторитарлық, демократиялық, гибридтік"],
+[7,"Азаматтық қоғам","Мемлекеттен тыс, азаматтардың ерікті бірлестіктері, мемлекеттің серіктесі әрі бақылаушысы"],
+[8,"Сайлау","Азаматтардың дауыс беру арқылы мемлекеттік органдарды және лауазымды тұлғаларды қалыптастыру тәсілі"],
+[8,"Референдум","Нақты мәселе бойынша бүкіл халықтың «иә» / «жоқ» шешімі; нәтижесі: заң немесе конституция қабылданады"],
+[8,"Сайлау функциялары","Легитимдік, өкілдік, бейбіт ауысым, қатысу, бақылау және элитаны жаңарту"],
+[8,"Демократиялық сайлау қағидаттары","Жалпыға бірдей, тең, тікелей, жасырын, еркін және бәсекелі, мерзімді"],
+[8,"Мажоритарлық жүйе","Округте ең көп дауыс алған кандидат жеңеді; жеңілгендердің дауысы «күйіп кетеді»"],
+[8,"Пропорционалдық жүйе","Партия дауыс үлесіне қарай орын алады; дауыс партия тізіміне беріледі"],
+[8,"Саяси партия","Ортақ идеологияға негізделген, билікті алуға немесе оған қатысуға ұмтылатын азаматтардың ерікті ұйымы"],
+[8,"Партия функциялары","Мүддені білдіру, саяси рекрутинг, әлеуметтендіру, сайлауға қатысу, билік немесе оппозиция"],
+[8,"Кадрлық және бұқаралық партия (Дюверже)","Кадрлық: аз мүше, кәсіби саясаткерлер. Бұқаралық: көп мүше, жарна, тұрақты құрылым"],
+[9,"Саяси қақтығыс","Билікке, ресурстарға, мәртебеге немесе құндылықтарға қатысты мүдделері сәйкес келмейтін субъектілердің ашық текетіресі"],
+[9,"Қақтығыс элементтері","Субъектілер, объект, қақтығыстық жағдай, инцидент"],
+[9,"Қақтығыс теориялары","Маркс: тап қайшылығы. Дарендорф: билік теңсіздігі. Козер: «бу шығаратын қақпақ». Парсонс: жүйенің «ауруы»"],
+[9,"Саяси дағдарыс түрлері","Үкімет, парламент, конституциялық және легитимдік дағдарысы (ең терең түрі)"],
+[9,"Вестфаль жүйесі (1648)","Отыз жылдық соғыстан кейін егемендік қағидаты бекіген қазіргі халықаралық жүйенің бастауы"],
+[9,"Реализм, либерализм, конструктивизм","Күш пен мүдде / ынтымақтастық пен ұйымдар / идеялар мен сәйкестік"],
+[9,"Әлемдік тәртіп түрлері","Екіполярлы (1945–1991), бірполярлы (1991–2000-жж.), көпполярлы (қазіргі)"],
+[10,"Мәдениет (жұмыс анықтамасы)","Қоғам мүшелеріне ортақ, ұрпақтан-ұрпаққа берілетін құндылықтар, нормалар, символдар, білім мен тәжірибе жиынтығы"],
+[10,"Мәдениет морфологиясы","Мәдениеттің құрылымын, элементтері мен формаларының байланысын зерттейтін мәдениеттану бөлімі (Фробениус)"],
+[10,"Мәдениет элементтері","Құндылықтар, нормалар, символдар, тіл, рәсімдер мен дәстүрлер, білім мен технология"],
+[10,"Материалдық және рухани мәдениет","Қолмен ұстауға болатын заттар / идеялар, наным, құндылықтар, дәстүрлер"],
+[10,"Семиотика","Белгілер мен белгілік жүйелерді және олардың мәдениеттегі мағынасын зерттейтін ғылым"],
+[10,"Соссюр: белгі","Белгі = таңбалаушы (форма) + таңбаланушы (мағына); байланыс шартты, келісімге негізделген"],
+[10,"Пирс: икона, индекс, символ","Икона — ұқсастық, индекс — себеп-салдарлық із, символ — шартты келісім"],
+[10,"Мәдени код","Белгілі бір мәдениет өкілдері ғана толық «оқи» алатын мағыналар жүйесі"],
+[10,"Семиосфера (Лотман)","Мәдениет өмір сүретін белгілер кеңістігі; жаңа мағына шекарада туады"],
+[11,"Номадизм","Мал шаруашылығына негізделген, маусымдық көшпен өмір сүретін шаруашылық-мәдени тип"],
+[11,"Хазанов белгілері","Жайылымдық мал шаруашылығы, жыл бойы жайылым, мерзімді көш, жалпы көш, өзін-өзі қамту"],
+[11,"Маусымдық қоныстар","Көктеу (көктем), жайлау (жаз), күзеу (күз), қыстау (қыс)"],
+[11,"Көшпелі және отырықшы мәдениет","Мал шаруашылығы, киіз үй, ауызша білім, ортақ кеңістік / егіншілік, тұрақты үй, жазба, жеке меншік"],
+[11,"Киіз үй бөліктері","Кереге — қабырға, уық — күмбез сәулелері, шаңырақ — жоғарғы дөңгелек бөлік (аспан, күн)"],
+[11,"«Алтын адам»","Есік қорғанынан табылған (1969, К. Ақышев) сақ дәуірінің жауынгері, 4 мыңнан астам алтын әшекей"],
+[11,"Қазақтың этникалық тамырлары","Сақ, ғұн, үйсін, қаңлы, қыпшақ тайпалары"],
+[12,"Мұсылман ренессансы","IX–XII ғғ. ислам әлемінде аударма мен сақтау арқылы ғылым мен өнердің өрлеуі (Мец, Ходжсон, Старр)"],
+[12,"Даналық үйі","Бағдаттағы аударма және зерттеу орталығы (әл-Мамун, IX ғ.)"],
+[12,"Әл-Хорезми, әл-Бируни","Алгебра мен «алгоритм» / «Үндістан» (1030), Жер радиусын есептеу"],
+[12,"Әл-Фараби","«Екінші ұстаз», «Ғылымдардың шығуы мен жіктелуі», қайырымды қала ілімі"],
+[12,"«Құтадғу біліг»","Жүсіп Баласағұн (1069–1070): билеушілерге арналған айна; Күнтуды — әділет, Айтолды — бақ, Өгдүлміш — ақыл, Одғұрмыш — қанағат"],
+[12,"«Диуани лұғат ат-түрік»","Махмұд Қашқари (1072–1077): араб тілінде түсіндірілген түркі сөздігі, 7500-ден астам сөз"],
+[13,"Этнос теориялары","Примордиализм (табиғи), Барт (шекара), Смит (этно-символдық), конструктивизм (құрастырылады)"],
+[13,"Жүз, ру, шежіре","Үш жүз, ортақ атадан тарайтын рулар, ауызша генеалогия мен жеті ата (экзогамия)"],
+[13,"Дала заңдары","«Қасқа жол» (Қасым), «Ескі жол» (Есім), «Жеті жарғы» (Тәуке)"],
+[13,"Би институты","Дауды сөзбен шешетін төреші; Төле, Қазыбек, Әйтеке; мақсат — бітім"],
+[13,"Жыраулық поэзия","Асан қайғы, Бұқар жырау, Үмбетей: ханның кеңесшісі, халықтың ақылшысы"],
+[13,"«Зар заман»","XIX ғ. дәстүрлі өмірдің күйреуін жырлаған поэзия (Шортанбай, Дулат, Мұрат); терминді Әуезов енгізген"],
+[13,"Махамбет Өтемісұлы","Исатаймен 1836–1838 жж. көтеріліс; қарсылық поэзиясы"],
+[14,"Мәдени жаһандану","Мәдениеттердің әлемдік деңгейде ықпалдасуы: идеялар, бейнелер, тауарлар, адамдар шекарасыз қозғалады"],
+[14,"Аппадураидің бес ағыны","Этно, медиа, техно, қаржы, идея ағындары"],
+[14,"Жаһанданудың үш сценарийі","Біркелкілену (макдональдизация), полярлану (Жиһад пен МакӘлем), гибридтену (глокализация)"],
+[14,"Берри стратегиялары","Интеграция, ассимиляция, сепарация, маргинализация"],
+[14,"Мәдени саясат модельдері","Көмекші (АҚШ), меценат (Ұлыбритания), сәулетші (Франция), инженер (КСРО)"],
+[14,"«Рухани жаңғыру» (2017)","Ұлттық кодты сақтап жаңғыру: «Туған жер», «Киелі жерлер», «100 жаңа есім», латын әліпбиі"],
+[14,"«Ұлы даланың жеті қыры» (2018)","Атқа міну, металлургия, аң стилі, Алтын адам, түркі әлемінің бесігі, Жібек жолы, алма мен қызғалдақ"]
+];
+const T=[
+["Әлеуметтану негіздері (1–2)",["Ғылым: қоғамды тұтас жүйе ретінде зерттейді. Объект: қоғам. Пән: қатынастар, құрылымдар, институттар, процестер.","Қызметтері: теориялық-танымдық, практикалық, болжамдық, дүниетанымдық.","Үш теория: функционализм (макро), конфликт теориясы (макро), символдық интеракционизм (микро)."]],
+["Зерттеу әдістері (3)",["Түрлері: барлау, сипаттамалық, талдамалық. Кезеңдері: бағдарлама, далалық, талдау, есеп.","Айнымалылар: тәуелсіз (себеп), тәуелді (нәтиже), бақылаушы. Операционализация.","Іріктеме: кездейсоқ, стратификацияланған, квоталық, қарлы кесек. Бас жиынтық пен репрезентативтілік.","Әдістер: анкета, сұхбат, бақылау, эксперимент, құжат талдау. Сандық пен сапалық. Көлденең пен лонгитюдтік.","Сенімділік пен валидтілік. Этика: келісім, құпиялылық, зиян келтірмеу."]],
+["Стратификация (4)",["Құрылым: мәртебе, рөл, топ, институт. Түрлері: құлдық, каста, сословие, тап.","Критерийлер (Сорокин): табыс, билік, бедел, білім. Вебер: тап, мәртебе, партия.","Валлерстайн: ядро, жартылай периферия, периферия. Бурдьё: экономикалық, мәдени, әлеуметтік капитал.","Функционализм (Дэвис, Мур): теңсіздік қажет. Конфликт: ресурс үшін күрес нәтижесі. Мобильділік: тік және көлденең."]],
+["Әлеуметтену және отбасы (5–6)",["Бастапқы (отбасы) және екіншілік әлеуметтену. Агенттер: отбасы, білім, құрдастар, БАҚ.","Кули: «Айнадағы Мен». Мид: «Мен/Өзім», жалпыланған басқа. Жеке және әлеуметтік бірегейлік.","Отбасы: репродуктивтік, әлеуметтендіру, экономикалық, эмоционалдық функциялар.","Түрлері: нуклеарлық, кеңейтілген, толық емес, аралас. Өзгеру себептері: урбандалу, гендерлік рөлдер, неке жасының артуы."]],
+["Мәдениет, дін, білім (7–8)",["Мәдениет: құндылықтар, нормалар, символдар, тіл. Материалдық пен рухани. Элиталық, бұқаралық, суб-, контрмәдениет.","Релятивизм пен этноцентризм. Сепир-Уорф гипотезасы.","Дюркгейм: дін біріктіреді. Вебер: дін экономикаға әсер етеді. Секуляризация.","Білім: анық және жасырын функциялар (Мертон). Функционализм мен конфликт. Бурдьё: мәдени капитал, габитус. Трекинг."]],
+["Инклюзия және пәнаралық байланыс (9–10)",["Сегрегация, интеграция, инклюзия. Медициналық пен әлеуметтік модель. Выготский: әлеуметтік компенсация.","Принциптер: қолжетімділік, даралау, кемсітпеушілік, қатысу. Кедергілер: физикалық, ақпараттық, институционалды, көзқарастық.","Гофман: стигма. Universal Design (Мейс, 1997).","Конт: ғылымдар иерархиясы. Спенсер: органицизм. Зиммель, Чикаго мектебі. Бек: тәуекел қоғамы. Кастельс: желі қоғамы."]],
+["Саясаттану, тарихы (11–12)",["Объект пен пән. Бөлімдері: теориялық, қолданбалы, салыстырмалы, геосаясат. Әдістері: институционалдық, салыстырмалы, жүйелік, бихевиористік.","Категориялар: билік, мемлекет, саяси жүйе, саяси мәдениет.","Тарихы: Платон, Аристотель. Августин, Аквинский. Макиавелли («Үкімдар»). Гоббс, Локк, Монтескье, Руссо. Токвиль, Маркс, Вебер. Бихевиоризм."]],
+["Билік, элита (13–14)",["Билік (Вебер, Даль): қатынас. Теориялар: реляционистік, бихевиористік, жүйелік (Парсонс), постмодерндік (Фуко).","Ресурстар: экономикалық, әлеуметтік, ақпараттық-мәдени, күштік. Френч пен Рейвен: бес негіз. Легитимділік: дәстүрлі, харизматикалық, рационалды-құқықтық.","Льюкс: шешім қабылдау, күн тәртібі, санаға ықпал.","Элита: Моска, Парето (айналым), Михельс (олигархияның темір заңы), Миллс. Плюрализм, Шумпетер. Көшбасшылық: тұлғалық, ситуациялық, ізбасарлар; Левин стильдері."]],
+["Мемлекет және режим (15–16)",["Мемлекет: Вебер (күш қолдану монополиясы), Еллинек. Белгілері: аумақ, халық, жария билік, егемендік, заң мен салық.","Шығу теориялары: теологиялық, патриархалдық, келісімшарттық, таптық. Нысандар: монархия, республика; унитарлы, федерация, конфедерация.","ҚР: демократиялық, зайырлы, құқықтық, әлеуметтік мемлекет. Азаматтық қоғам: ҮЕҰ, кәсіподақ, БАҚ, МИБ, волонтерлер.","Саяси жүйе (Истон, Алмонд). Режимдер: тоталитарлық, авторитарлық, демократиялық, гибридтік."]],
+["Сайлау және партиялар (17–18)",["Сайлау ≠ референдум: сайлауда билік органы құрылады, референдумда мәселе бойынша шешім қабылданады (2026: 15 наурыз — Конституция, 23 тамыз — Құрылтай).","Сайлау функциялары: легитимдік, өкілдік, бейбіт ауысым, қатысу, бақылау. Қағидаттар: жалпыға бірдей, тең, тікелей, жасырын, еркін, мерзімді.","Жүйелер: мажоритарлық, пропорционалдық, аралас. Партия: билікке ұмтылу — басты белгі. Партия мемлекеттік орган емес, ол саяси жүйенің элементі.","Партия түрлері: идеология, ұйымдастыру (кадрлық, бұқаралық), билікке қатысы, әдістері."]],
+["Қақтығыс және әлемдік саясат (19–20)",["Қақтығыс элементтері: субъектілер, объект, жағдай, инцидент. Маркс, Дарендорф, Козер, Парсонс көзқарастары.","Типтері: ішкі/халықаралық, тік/көлденең, зорлықсыз/зорлықпен. Дағдарыс: үкімет, парламент, конституциялық, легитимдік.","Вестфаль жүйесі, ХҚ субъектілері (мемлекет, ҮЕҰ, ТНК, ұйымдар), реализм, либерализм, конструктивизм. Екі-, бір-, көпполярлы тәртіп."]],
+["Мәдениет морфологиясы, семиотика (21–22)",["Мәдениет: cultura — өңдеу; Тайлор (1871); элементтері: құндылық, норма, символ, тіл, рәсім, білім. Материалдық және рухани мәдениет.","Мәдени-тарихи типтер: Данилевский, Шпенглер, Тойнби, Сорокин.","Семиотика: Соссюр (таңбалаушы + таңбаланушы), Пирс (икона, индекс, символ), мәдени код, Лотман семиосферасы."]],
+["Номадизм, арғытүркілер (23–24)",["Номадизм: шаруашылық-мәдени тип (Левин, Чебоксаров, 1955), Хазанов белгілері. Көктеу, жайлау, күзеу, қыстау. Төрт түлік пен пірлері.","Көшпелі мен отырықшы: ауызша мен жазба, жылжымалы үй мен тұрақты үй. Киіз үй: кереге, уық, шаңырақ.","Ботай, Андронов, сақтар, ғұндар, Көк түріктер (552–744). Алтын адам, аң стилі. Орхон-Енисей жазуы."]],
+["Ортағасыр және түркі мұрасы (25–26)",["Талас (751), Саманидтер, Қарахандар, Шыңғыс хан (1219–1221), Темір әулеті. Мұсылман ренессансы, Даналық үйі, қағаз.","Хорезми, Бируни, Фараби (қайырымды қала), Ибн Сина.","«Құтадғу біліг» (1069–1070), «Диуани лұғат ат-түрік» (1072–1077), хақания, қыпшақ, шағатай тілдері. Жады орындары, ЮНЕСКО."]],
+["Қазақ мәдениетінің тарихы (27–28)",["Этногенез: сақтан Қазақ хандығына дейін (1465/66). Теориялар: примордиализм, Барт, Смит, конструктивизм.","Үш жүз, ру, шежіре, экзогамия. Қасқа жол, Ескі жол, Жеті жарғы, би институты, Төле, Қазыбек, Әйтеке.","Жыраулық поэзия, «Елім-ай», Махамбет, «Зар заман», күй мектептері (Құрманғазы, Дәулеткерей, Тәттімбет), ән өнері."]],
+["Жаһандану және мәдени саясат (29–30)",["Теориялар: Маклюэн, Гидденс, Кастельс, Хантингтон, Аппадураи (бес ағын). Сценарийлер: біркелкілену, полярлану, гибридтену.","Берри: интеграция, ассимиляция, сепарация, маргинализация. Үш тұғырлы тіл.","Мәдени саясат модельдері, құжаттар: 1995 Конституция, 2006 Заң, 2019 Заң, 2023–2029 Тұжырымдама. «Мәдени мұра» (2004), «Рухани жаңғыру» (2017), «Жеті қыры» (2018)."]]
+];
+const $=s=>document.querySelector(s),V=$("#v"),sh=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const tabs=[["t","Теория"],["f","Карточкалар"],["p","Жаттығу"],["e","Емтихан 30/30"]];
+let cur="t",timer;
+function nav(){$("#nav").innerHTML=tabs.map(([k,n])=>`<button class="${k==cur?"on":""}" onclick="go('${k}')">${n}</button>`).join("")}
+function go(k){clearInterval(timer);cur=k;nav();({t:theory,f:cards,p:practice,e:examStart})[k]()}
+function sel(id){return `<select id="${id}"><option value="-1">Барлық дәрістер</option>${G.map((g,i)=>`<option value="${i}">${g}</option>`).join("")}</select>`}
+function theory(){V.innerHTML=T.map((t,i)=>`<details ${i?"":"open"}><summary>${t[0]}</summary><ul>${t[1].map(x=>`<li>${x}</li>`).join("")}</ul></details>`).join("")}
+function cards(){V.innerHTML=`<div class="row" style="margin-bottom:12px">${sel("g")}<button class="b g" onclick="cdeck()">Араластыру</button></div><div id="cc"></div>`;$("#g").onchange=cdeck;cdeck()}
+let deck,ci,shown;
+function cdeck(){const g=+$("#g").value;deck=sh(F.filter(f=>g<0||f[0]==g));ci=0;shown=0;cshow()}
+function cshow(){const f=deck[ci];$("#cc").innerHTML=`<div class="sub">${ci+1} / ${deck.length}</div><div class="c fc" onclick="shown=!shown;cshow()">${shown?`<div>${f[2]}</div>`:`<div><b>${f[1]}</b><br><small>Жауап үшін басыңыз</small></div>`}</div><div class="row"><button class="b g" onclick="ci=(ci+deck.length-1)%deck.length;shown=0;cshow()">← Алдыңғы</button><button class="b" onclick="ci=(ci+1)%deck.length;shown=0;cshow()">Келесі →</button></div>`}
+let pq,pi,ps;
+function practice(){V.innerHTML=`<div class="row" style="margin-bottom:12px">${sel("g")}<button class="b" onclick="pstart()">Бастау</button></div><div id="pp"></div>`;pstart()}
+function pstart(){const g=+$("#g").value;pq=sh(Q.filter(q=>g<0||q[0]==g));pi=0;ps=0;pshow()}
+function qhtml(q,fn,locked,pick){const o=sh(q.slice(2));q._o=q._o||o;return q._o.map((t,i)=>`<button class="o" id="o${i}" onclick="${fn}(${i})">${t}</button>`).join("")}
+function pshow(){if(pi>=pq.length){$("#pp").innerHTML=`<div class="c" style="text-align:center"><div class="big">${ps}/${pq.length}</div><p>Нәтиже. Қателерді теория бөлімінен қайталаңыз.</p><button class="b" onclick="pstart()">Қайта өту</button></div>`;return}
+const q=pq[pi];q._o=sh(q.slice(2));$("#pp").innerHTML=`<div class="bar"><i style="width:${pi/pq.length*100}%"></i></div><div class="c"><div class="tag">${pi+1} / ${pq.length}</div><h2>${q[1]}</h2>${q._o.map((t,i)=>`<button class="o" onclick="pans(${i})">${t}</button>`).join("")}</div>`}
+function pans(i){const q=pq[pi],b=[...document.querySelectorAll(".o")];if(b[0].disabled)return;b.forEach((x,j)=>{x.disabled=1;if(q._o[j]==q[2])x.classList.add("ok")});if(q._o[i]==q[2])ps++;else b[i].classList.add("no");$("#pp").insertAdjacentHTML("beforeend",`<button class="b" onclick="pi++;pshow()">Келесі →</button>`)}
+let eq,ei,ea,et;
+function examStart(){V.innerHTML=`<div class="c"><h2>Емтихан симуляторы</h2><p>30 кездейсоқ сұрақ, 30 минут. Жауаптар соңында көрсетіледі. Дайын болсаңыз бастаңыз.</p><button class="b" onclick="examGo()">Бастау</button></div>`}
+function examGo(){eq=sh(G.flatMap((g,k)=>sh(Q.filter(q=>q[0]==k)).slice(0,2))).map(q=>({q,o:sh(q.slice(2))}));ei=0;ea=[];et=30*60;clearInterval(timer);timer=setInterval(()=>{et--;const t=$("#tm");if(t)t.textContent=fm(et);if(et<=0)examEnd()},1000);eshow()}
+const fm=s=>String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+function eshow(){const x=eq[ei];V.innerHTML=`<div class="row"><span class="tag">Сұрақ ${ei+1} / ${eq.length}</span><span class="tm" id="tm">${fm(et)}</span></div><div class="bar"><i style="width:${ei/eq.length*100}%"></i></div><div class="c"><h2>${x.q[1]}</h2>${x.o.map((t,i)=>`<button class="o" style="${ea[ei]===i?"border-color:var(--ac);border-width:2.5px":""}" onclick="ea[ei]=${i};eshow()">${t}</button>`).join("")}</div><div class="row"><button class="b g" onclick="ei=Math.max(0,ei-1);eshow()">← Артқа</button>${ei<eq.length-1?`<button class="b" onclick="ei++;eshow()">Келесі →</button>`:`<button class="b" onclick="examEnd()">Аяқтау</button>`}</div>`}
+function examEnd(){clearInterval(timer);let s=0,bad=[];eq.forEach((x,i)=>{if(x.o[ea[i]]===x.q[2])s++;else bad.push(x.q)});const p=Math.round(s/eq.length*100);V.innerHTML=`<div class="c" style="text-align:center"><div class="tag">Нәтиже</div><div class="big">${s}/${eq.length}</div><p>${p}%. ${p>=85?"Керемет, емтиханға дайынсыз.":p>=60?"Жақсы, қателерді қайталаңыз.":"Теория мен карточкаларды қайта шығыңыз."}</p><button class="b" onclick="examStart()">Қайта өту</button></div>${bad.length?`<h2>Қателер бойынша</h2>`+bad.map(q=>`<div class="c"><div class="tag">${G[q[0]]}</div><b>${q[1]}</b><br><span style="color:var(--ok)">Дұрыс жауап: ${q[2]}</span></div>`).join(""):""}`}
+go("t");
 </script>
 </body>
 </html>
